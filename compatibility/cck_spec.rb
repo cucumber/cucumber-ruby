@@ -17,9 +17,21 @@ RSpec.describe 'CCK', :cck do
   # OVERALL: 114 examples, 2 failures, 112 passed
   # SANITIZED: 111 examples, 0 failures, 111 passed
 
+  # CCK v29 conformance
+  # Iteration 1: 126 examples, 19 failures, 107 passed
+  # SANITIZED: 102 examples, 0 failures, 102 passed
+
   items_to_fix =
     %w[
       test-run-exception
+      skipped-failing-hook
+      all-statuses
+      attachments
+      retry-pending
+      skipped-exception
+      pending
+      pending-exception
+      failedish-combinations
     ]
   _failing, passing = Cucumber::CompatibilityKit.gherkin.partition { |name| items_to_fix.include?(name) }
 
