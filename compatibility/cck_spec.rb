@@ -23,19 +23,15 @@ RSpec.describe 'CCK', :cck do
 
   items_to_fix =
     %w[
-      test-run-exception
-      skipped-failing-hook
-      all-statuses
-      attachments
-      retry-pending
-      skipped-exception
-      pending
-      pending-exception
-      failedish-combinations
+      test-run-exception # Unsupported and leave out of the CCK for now, as it is not a valid message type
+      attachments # Invalid shape - missing both exception and message. Also has wrong count of elements
+      skipped-exception # Missing exception key in the expected message, but present in the detected message. This is a v29 issue that needs to be resolved.
+      pending-exception # Missing exception key in the expected message, but present in the detected message. This is a v29 issue that needs to be resolved.
+      failedish-combinations # This is generating a suggestion for the scenario that it shouldn't'
     ]
   _failing, passing = Cucumber::CompatibilityKit.gherkin.partition { |name| items_to_fix.include?(name) }
 
-  %w[all-statuses retry-pending].each do |example_name|
+  _failing.each do |example_name|
     describe "'#{example_name}' example" do
       include_examples 'cucumber compatibility kit' do
         let(:example) { example_name }
