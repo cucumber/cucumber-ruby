@@ -9,5 +9,5 @@ Given('a step that is skipped') do
 end
 
 Given('I skip a step') do
-  skip_this_scenario('')
+  skip_this_scenario
 end
