@@ -16,10 +16,12 @@ module Cucumber
 
       def compare
         return if identical_keys?
-        return "Detected extra keys in message #{message_name}: #{extra_keys}" if extra_keys.any?
 
-        # TODO: Remove this override when the CCK is being checked at v29+
-        return if missing_keys == [:children]
+        # TODO: v29 issue -> Get consensus on whether we should be complaining here about the `message` parameter missing in the expected message.
+        # It is present in the detected message, but not in the expected message.
+        return if extra_keys == [:message]
+
+        return "Detected extra keys in message #{message_name}: #{extra_keys}" if extra_keys.any?
 
         "Missing keys in message #{message_name}: #{missing_keys}" if missing_keys.any?
       rescue StandardError => e

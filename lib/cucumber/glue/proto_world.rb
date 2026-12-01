@@ -101,7 +101,7 @@ module Cucumber
       end
 
       # Mark the matched step as pending.
-      def pending(message = 'TODO')
+      def pending(message = nil)
         raise Pending, message unless block_given?
 
         yield
@@ -110,7 +110,7 @@ module Cucumber
       end
 
       # Skips this step and the remaining steps in the scenario
-      def skip_this_scenario(message = 'Scenario skipped')
+      def skip_this_scenario(message = nil)
         raise Core::Test::Result::Skipped, message
       end
 
