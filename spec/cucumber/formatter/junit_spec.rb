@@ -169,6 +169,43 @@ module Cucumber
           it { expect(@doc.xpath('//testsuite/testcase/system-out').first.content).to match(/\s+boo boo\s+/) }
         end
 
+        describe 'is able to strip control chars from a failure' do
+          before(:each) do
+            run_defined_feature
+            # A strict parser rejects control characters, even inside CDATA
+            @doc = Nokogiri.XML(@formatter.written_files.values.first, &:strict)
+          end
+
+          define_steps do
+            Given(/a failing.ctrl scenario/) do
+              raise "bang\b\cx\e\a\f bang "
+            end
+          end
+
+          define_feature "Feature: One failing scenario\n\n  Scenario: Failing\n    Given a failing\bctrl scenario\n"
+
+          it { expect(@doc.xpath('//testsuite/testcase/failure').first.content).to match(/Given a failingctrl scenario/) }
+          it { expect(@doc.xpath('//testsuite/testcase/failure').first.content).to match(/bang\s+bang\s+\(RuntimeError\)/) }
+          it { expect(@doc.xpath('//testsuite/testcase/failure').first.content).not_to match(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/) }
+        end
+
+        describe 'is able to strip control chars from a failure message attribute' do
+          before(:each) do
+            run_defined_feature
+            @doc = Nokogiri.XML(@formatter.written_files.values.first)
+          end
+
+          define_steps do
+            Given('a failing scenario') do
+              raise 'Failed'
+            end
+          end
+
+          define_feature "Feature: One failing scenario\n\n  Scenario: Fai\b\cx\e\a\fling\n    Given a failing scenario\n"
+
+          it { expect(@doc.xpath('//testsuite/testcase/failure/@message').first.value).to eq('failed Failing') }
+        end
+
         describe 'a feature with no name' do
           define_feature <<~FEATURE
             Feature:
