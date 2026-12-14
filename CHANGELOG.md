@@ -10,7 +10,7 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 
 ## [Unreleased]
 ### Fixed
-- Fixed the legacy JUnit formatter leaving control characters in `<failure>` attributes and content, producing XML that strict parsers reject
+- Fixed the legacy JUnit formatter to no longer leave control characters in `<failure>` attributes and content; which produced XML that strict parsers rejected
 
 ## [12.0.1] - 2026-10-27
 ### Added
