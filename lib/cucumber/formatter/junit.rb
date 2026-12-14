@@ -144,9 +144,9 @@ module Cucumber
           elsif !result.passed?
             status = result.to_sym
             exception = get_backtrace_object(result)
-            @current_feature_data[:builder].failure(message: "#{status} #{name}", type: status) do
-              @current_feature_data[:builder].cdata! output
-              @current_feature_data[:builder].cdata!(format_exception(exception)) if exception
+            @current_feature_data[:builder].failure(message: strip_control_chars("#{status} #{name}"), type: status) do
+              @current_feature_data[:builder].cdata! strip_control_chars(output)
+              @current_feature_data[:builder].cdata!(strip_control_chars(format_exception(exception))) if exception
             end
             @current_feature_data[:failures] += 1
           end
@@ -198,9 +198,9 @@ module Cucumber
         File.open(feature_filename, 'w') { |file| file.write(data) }
       end
 
-      # strip control chars from cdata, to make it safe for external parsers
-      def strip_control_chars(cdata)
-        cdata.scan(/[[:print:]\t\n\r]/).join
+      # strip control chars from attributes and cdata, to make it safe for external parsers
+      def strip_control_chars(text)
+        text.scan(/[[:print:]\t\n\r]/).join
       end
     end
 
