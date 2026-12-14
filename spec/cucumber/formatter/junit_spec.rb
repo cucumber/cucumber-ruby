@@ -170,7 +170,7 @@ module Cucumber
         end
 
         describe 'is able to strip control chars from a failure' do
-          before(:each) do
+          before do
             run_defined_feature
             # A strict parser rejects control characters, even inside CDATA
             @doc = Nokogiri.XML(@formatter.written_files.values.first, &:strict)
@@ -182,7 +182,12 @@ module Cucumber
             end
           end
 
-          define_feature "Feature: One failing scenario\n\n  Scenario: Failing\n    Given a failing\bctrl scenario\n"
+          define_feature <<~FEATURE
+            Feature: One failing scenario
+
+              Scenario: Failing
+                Given a failing\bctrl scenario
+          FEATURE
 
           it { expect(@doc.xpath('//testsuite/testcase/failure').first.content).to match(/Given a failingctrl scenario/) }
           it { expect(@doc.xpath('//testsuite/testcase/failure').first.content).to match(/bang\s+bang\s+\(RuntimeError\)/) }
@@ -190,7 +195,7 @@ module Cucumber
         end
 
         describe 'is able to strip control chars from a failure message attribute' do
-          before(:each) do
+          before do
             run_defined_feature
             @doc = Nokogiri.XML(@formatter.written_files.values.first)
           end
@@ -201,7 +206,12 @@ module Cucumber
             end
           end
 
-          define_feature "Feature: One failing scenario\n\n  Scenario: Fai\b\cx\e\a\fling\n    Given a failing scenario\n"
+          define_feature <<~FEATURE
+            Feature: One failing scenario
+
+              Scenario: Fai\b\cx\e\a\fling
+                Given a failing scenario
+          FEATURE
 
           it { expect(@doc.xpath('//testsuite/testcase/failure/@message').first.value).to eq('failed Failing') }
         end
