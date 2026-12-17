@@ -14,7 +14,21 @@ module Cucumber
         @io = ensure_io(config.out_stream, config.error_stream)
         @repository = Cucumber::Repository.new
         @query = Cucumber::Query.new(@repository)
+        @failed_test_case_ids = Set.new
         config.on_event :envelope, &method(:output_envelope)
+        config.on_event :test_case_finished, &method(:record_test_case_result)
+      end
+
+      # Around hooks do not produce test step messages, so a failure in one
+      # is only visible in the test case result. Track it here so the rerun
+      # file still lists the scenario. A later passing attempt (retry)
+      # clears the failure again.
+      def record_test_case_result(event)
+        if event.result.failed?
+          @failed_test_case_ids << event.test_case.id
+        elsif event.result.passed?
+          @failed_test_case_ids.delete(event.test_case.id)
+        end
       end
 
       def output_envelope(event)
@@ -27,7 +41,14 @@ module Cucumber
 
       def finish_report
         @query.find_all_test_case_started.each do |test_case|
-          status = @query.find_most_severe_test_step_result_by(test_case).status
+          status = @query.find_most_severe_test_step_result_by(test_case)&.status
+
+          # A failing around hook leaves every step passed, so promote the
+          # status when the test case itself finished as a failure
+          if status == Cucumber::Messages::TestStepResultStatus::PASSED &&
+             @failed_test_case_ids.include?(@query.find_test_case_by(test_case)&.id)
+            status = Cucumber::Messages::TestStepResultStatus::FAILED
+          end
 
           # RULE: Don't log test cases without a pickle (We cannot query their location data to log them)
           pickle = @query.find_pickle_by(test_case)
