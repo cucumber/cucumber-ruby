@@ -9,6 +9,8 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blob/master/CONTRIBUTING.md) for more info on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Fixed
+- Fixed the legacy JUnit formatter to no longer leave control characters in `<failure>` attributes and content; which produced XML that strict parsers rejected
 
 ## [12.0.1] - 2026-10-27
 ### Added
