@@ -158,7 +158,7 @@ module Cucumber
       end
 
       context 'with ParameterType' do
-        before(:each) do
+        before do
           @actor = nil
 
           dsl.ParameterType(

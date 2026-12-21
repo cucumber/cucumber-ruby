@@ -37,14 +37,14 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
   end
 
   describe '#unwrap!' do
-    before :each do
+    before do
       @stdout = $stdout
       $stdout = pipe
       @wrapped = described_class.wrap(:stdout)
       @stderr = $stderr
     end
 
-    after :each do
+    after do
       $stdout = @stdout
       $stderr = @stderr
     end
@@ -99,14 +99,14 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
   end
 
   describe '#method_missing' do
-    before :each do
+    before do
       @stdout = $stdout
       $stdout = pipe
       @wrapped = described_class.wrap(:stdout)
       @stderr = $stderr
     end
 
-    after :each do
+    after do
       $stdout = @stdout
       $stderr = @stderr
     end
@@ -120,14 +120,14 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
   end
 
   describe '#respond_to' do
-    before :each do
+    before do
       @stdout = $stdout
       $stdout = pipe
       @wrapped = described_class.wrap(:stdout)
       @stderr = $stderr
     end
 
-    after :each do
+    after do
       $stdout = @stdout
       $stderr = @stderr
     end
@@ -144,7 +144,7 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
       allow($stderr).to receive(:puts)
       described_class.wrap(:stderr)
 
-      expect { $stderr.puts('Oh, hi here !') }.not_to raise_error
+      expect { warn('Oh, hi here !') }.not_to raise_error
     end
 
     it 'does not shadow errors when method do not exist on the stream' do

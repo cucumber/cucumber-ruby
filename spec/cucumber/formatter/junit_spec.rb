@@ -39,7 +39,7 @@ module Cucumber
       include SpecHelper
 
       context 'with --junit,fileattribute=true option' do
-        before(:each) do
+        before do
           allow(File).to receive(:directory?).and_return(true)
           @formatter = TestDoubleJunitFormatter.new(
             actual_runtime.configuration.with_options(
@@ -50,7 +50,7 @@ module Cucumber
         end
 
         describe 'includes the file' do
-          before(:each) do
+          before do
             run_defined_feature
             @doc = Nokogiri.XML(@formatter.written_files.values.first)
           end
@@ -75,7 +75,7 @@ module Cucumber
       end
 
       context 'with --junit,fileattribute=different option' do
-        before(:each) do
+        before do
           allow(File).to receive(:directory?).and_return(true)
           @formatter = TestDoubleJunitFormatter.new(
             actual_runtime.configuration.with_options(
@@ -86,7 +86,7 @@ module Cucumber
         end
 
         describe 'includes the file' do
-          before(:each) do
+          before do
             run_defined_feature
             @doc = Nokogiri.XML(@formatter.written_files.values.first)
           end
@@ -111,13 +111,13 @@ module Cucumber
       end
 
       context 'with --junit no fileattribute option' do
-        before(:each) do
+        before do
           allow(File).to receive(:directory?).and_return(true)
           @formatter = TestDoubleJunitFormatter.new(actual_runtime.configuration.with_options(out_stream: ''))
         end
 
         describe 'includes the file' do
-          before(:each) do
+          before do
             run_defined_feature
             @doc = Nokogiri.XML(@formatter.written_files.values.first)
           end
@@ -142,13 +142,13 @@ module Cucumber
       end
 
       context 'with no options' do
-        before(:each) do
+        before do
           allow(File).to receive(:directory?).and_return(true)
           @formatter = TestDoubleJunitFormatter.new(actual_runtime.configuration.with_options(out_stream: ''))
         end
 
         describe 'is able to strip control chars from cdata' do
-          before(:each) do
+          before do
             run_defined_feature
             @doc = Nokogiri.XML(@formatter.written_files.values.first)
           end
@@ -182,7 +182,7 @@ module Cucumber
         end
 
         describe 'given a single feature' do
-          before(:each) do
+          before do
             run_defined_feature
             @doc = Nokogiri.XML(@formatter.written_files.values.first)
           end
@@ -381,13 +381,13 @@ module Cucumber
       context 'In --expand mode' do
         let(:runtime) { Runtime.new(expand: true) }
 
-        before(:each) do
+        before do
           allow(File).to receive(:directory?).and_return(true)
           @formatter = TestDoubleJunitFormatter.new(actual_runtime.configuration.with_options(out_stream: '', expand: true))
         end
 
         describe 'given a single feature' do
-          before(:each) do
+          before do
             run_defined_feature
             @doc = Nokogiri.XML(@formatter.written_files.values.first)
           end

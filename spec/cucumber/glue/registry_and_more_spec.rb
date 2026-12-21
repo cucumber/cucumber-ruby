@@ -16,7 +16,7 @@ module Cucumber
       end
 
       describe '#load_code_file' do
-        after(:each) do
+        after do
           FileUtils.rm_rf('tmp1.rb')
           FileUtils.rm_rf('tmp2.rb')
           FileUtils.rm_rf('tmp3.rb')

@@ -139,13 +139,6 @@ RSpec/AnyInstance:
   Exclude:
     - 'spec/cucumber/cli/main_spec.rb'
 
-# Offense count: 4
-# This cop supports unsafe autocorrection (--autocorrect-all).
-RSpec/BeEq:
-  Exclude:
-    - 'spec/cucumber/cli/rerun_spec.rb'
-    - 'spec/cucumber/multiline_argument/data_table_spec.rb'
-
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: EnforcedStyle.
@@ -195,12 +188,6 @@ RSpec/ExampleWording:
 
 # Offense count: 2
 # This cop supports safe autocorrection (--autocorrect).
-RSpec/ExcessiveDocstringSpacing:
-  Exclude:
-    - 'spec/cucumber/formatter/pretty_spec.rb'
-
-# Offense count: 2
-# This cop supports safe autocorrection (--autocorrect).
 RSpec/ExpectActual:
   Exclude:
     - 'spec/cucumber/cli/configuration_spec.rb'
@@ -216,28 +203,6 @@ RSpec/ExpectInHook:
 RSpec/ExpectOutput:
   Exclude:
     - 'spec/cucumber/formatter/interceptor_spec.rb'
-
-# Offense count: 49
-# This cop supports safe autocorrection (--autocorrect).
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: implicit, each, example
-RSpec/HookArgument:
-  Exclude:
-    - 'spec/cucumber/cli/main_spec.rb'
-    - 'spec/cucumber/cli/options_spec.rb'
-    - 'spec/cucumber/cli/rerun_spec.rb'
-    - 'spec/cucumber/formatter/fail_fast_spec.rb'
-    - 'spec/cucumber/formatter/interceptor_spec.rb'
-    - 'spec/cucumber/formatter/json_spec.rb'
-    - 'spec/cucumber/formatter/junit_spec.rb'
-    - 'spec/cucumber/formatter/message_spec.rb'
-    - 'spec/cucumber/formatter/pretty_spec.rb'
-    - 'spec/cucumber/formatter/progress_spec.rb'
-    - 'spec/cucumber/glue/proto_world_spec.rb'
-    - 'spec/cucumber/glue/registry_and_more_spec.rb'
-    - 'spec/cucumber/glue/step_definition_spec.rb'
-    - 'spec/cucumber/project_initializer_spec.rb'
-    - 'spec/cucumber/world/pending_spec.rb'
 
 # Offense count: 5
 # Configuration parameters: Max, AllowedIdentifiers, AllowedPatterns.
@@ -255,12 +220,6 @@ RSpec/InstanceVariable:
     - 'spec/cucumber/formatter/json_spec.rb'
     - 'spec/cucumber/step_match_spec.rb'
     - 'spec/support/shared_context/http_server.rb'
-
-# Offense count: 2
-# This cop supports safe autocorrection (--autocorrect).
-RSpec/MatchArray:
-  Exclude:
-    - 'spec/cucumber/cli/configuration_spec.rb'
 
 # Offense count: 4
 # Configuration parameters: EnforcedStyle.
@@ -324,26 +283,12 @@ RSpec/OverwritingSetup:
   Exclude:
     - 'spec/cucumber/runtime/support_code_spec.rb'
 
-# Offense count: 11
-# This cop supports unsafe autocorrection (--autocorrect-all).
-RSpec/ReceiveMessages:
-  Exclude:
-    - 'spec/cucumber/cli/configuration_spec.rb'
-    - 'spec/cucumber/configuration_spec.rb'
-    - 'spec/cucumber/runtime/support_code_spec.rb'
-
 # Offense count: 8
 RSpec/RepeatedExample:
   Exclude:
     - 'spec/cucumber/formatter/fail_fast_spec.rb'
     - 'spec/cucumber/formatter/rerun_spec.rb'
     - 'spec/cucumber/world/pending_spec.rb'
-
-# Offense count: 3
-# This cop supports safe autocorrection (--autocorrect).
-RSpec/ScatteredLet:
-  Exclude:
-    - 'spec/cucumber/runtime/support_code_spec.rb'
 
 # Offense count: 2
 # Configuration parameters: CustomTransform, IgnoreMethods, IgnoreMetadata, InflectorPath, EnforcedInflector.
@@ -359,13 +304,6 @@ RSpec/StubbedMock:
     - 'spec/cucumber/cli/configuration_spec.rb'
     - 'spec/cucumber/formatter/interceptor_spec.rb'
     - 'spec/cucumber/runtime/meta_message_builder_spec.rb'
-
-# Offense count: 2
-# This cop supports safe autocorrection (--autocorrect).
-RSpec/SubjectDeclaration:
-  Exclude:
-    - 'spec/cucumber/runtime/after_hooks_spec.rb'
-    - 'spec/cucumber/runtime/before_hooks_spec.rb'
 
 # Offense count: 53
 # Configuration parameters: IgnoreNameless, IgnoreSymbolicNames.
@@ -429,36 +367,8 @@ Style/RedundantCondition:
   Exclude:
     - 'lib/cucumber/cli/options.rb'
 
-# Offense count: 5
-# This cop supports safe autocorrection (--autocorrect).
-Style/RedundantFreeze:
-  Exclude:
-    - 'lib/cucumber/cli/options.rb'
-    - 'lib/cucumber/file_specs.rb'
-    - 'lib/cucumber/runtime.rb'
-    - 'lib/cucumber/term/ansicolor.rb'
-
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 Style/RedundantParentheses:
   Exclude:
     - 'lib/cucumber/glue/invoke_in_world.rb'
-
-# Offense count: 5
-# This cop supports safe autocorrection (--autocorrect).
-Style/StderrPuts:
-  Exclude:
-    - 'examples/i18n/Rakefile'
-    - 'lib/cucumber/cli/main.rb'
-    - 'lib/cucumber/formatter/unicode.rb'
-    - 'lib/cucumber/rake/task.rb'
-    - 'spec/cucumber/formatter/interceptor_spec.rb'
-
-# Offense count: 2
-# This cop supports safe autocorrection (--autocorrect).
-# Configuration parameters: EnforcedStyle, ConsistentQuotesInMultiline.
-# SupportedStyles: single_quotes, double_quotes
-Style/StringLiterals:
-  Exclude:
-    - 'spec/cucumber/cli/options_spec.rb'
-    - 'spec/cucumber/formatter/pretty_spec.rb'

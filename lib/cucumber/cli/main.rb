@@ -86,7 +86,7 @@ module Cucumber
         trap('INT') do
           exit_unable_to_finish! if Cucumber.wants_to_quit
           Cucumber.wants_to_quit = true
-          $stderr.puts "\nExiting... Interrupt again to exit immediately."
+          warn "\nExiting... Interrupt again to exit immediately."
           exit_unable_to_finish
         end
       end

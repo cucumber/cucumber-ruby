@@ -10,7 +10,7 @@ RSpec.describe Cucumber::Formatter::Json do
   extend Cucumber::Formatter::SpecHelperDsl
   include Cucumber::Formatter::SpecHelper
 
-  before(:each) do
+  before do
     @out = StringIO.new
     @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out))
     run_defined_feature

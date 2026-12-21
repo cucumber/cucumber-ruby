@@ -12,7 +12,7 @@ RSpec.describe Cucumber::Cli::Options do
     allow(File).to receive(:read).with('cucumber.yml') { cucumber_yml }
   end
 
-  before(:each) do
+  before do
     allow(File).to receive(:exist?).and_return(false) # Meaning, no cucumber.yml exists
     allow(Kernel).to receive(:exit)
   end
@@ -424,7 +424,7 @@ RSpec.describe Cucumber::Cli::Options do
     end
 
     context 'with --version' do
-      it "displays the cucumber version" do
+      it 'displays the cucumber version' do
         after_parsing('--version') do
           expect(output_stream.string).to match(/#{Cucumber::VERSION}/)
         end

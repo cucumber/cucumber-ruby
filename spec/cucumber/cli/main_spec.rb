@@ -10,7 +10,7 @@ RSpec.describe Cucumber::Cli::Main do
   let(:stderr) { StringIO.new }
   let(:kernel) { double(:kernel) }
 
-  before(:each) do
+  before do
     allow(File).to receive(:exist?).and_return(false) # When Configuration checks for cucumber.yml
     allow(Dir).to receive(:[]).and_return([]) # to prevent cucumber's features dir to being loaded
   end

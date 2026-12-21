@@ -10,8 +10,7 @@ RSpec.describe Cucumber::Cli::Configuration do
   end
 
   def given_the_following_files(*files)
-    allow(File).to receive(:directory?).and_return(true)
-    allow(File).to receive(:file?).and_return(true)
+    allow(File).to receive_messages(directory?: true, file?: true)
     allow(Dir).to receive(:[]) { files }
   end
 
@@ -281,7 +280,7 @@ RSpec.describe Cucumber::Cli::Configuration do
   it 'associates --out to previous --format' do
     config.parse!(%w[--format progress --out file1 --format profile --out file2])
 
-    expect(config.formats).to match_array([['progress', {}, 'file1'], ['profile', {}, 'file2']])
+    expect(config.formats).to contain_exactly(['progress', {}, 'file1'], ['profile', {}, 'file2'])
   end
 
   it 'accepts same --format options with same --out streams and keep only one' do
@@ -293,7 +292,7 @@ RSpec.describe Cucumber::Cli::Configuration do
   it 'accepts same --format options with different --out streams' do
     config.parse!(%w[--format json --out file1 --format json --out file2])
 
-    expect(config.formats).to match_array([['json', {}, 'file1'], ['json', {}, 'file2']])
+    expect(config.formats).to contain_exactly(['json', {}, 'file1'], ['json', {}, 'file2'])
   end
 
   it 'accepts --color option' do
