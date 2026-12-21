@@ -14,8 +14,6 @@ module Cucumber
 
     subject { described_class.new(user_interface, configuration) }
 
-    subject { described_class.new(user_interface, configuration) }
-
     describe '#apply_before_hooks' do
       let(:test_case) { double }
       let(:test_step) { double }

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 RSpec.shared_context 'an HTTP server accepting file requests' do
   subject(:server) { http_server_class.new }
 

@@ -59,7 +59,7 @@ module Cucumber
           else
             "#{__FILE__}:#{yield_line_number}:in `#{__method__}'"
           end
-        replace_instance_exec_invocation_line!((e.backtrace || []), instance_exec_invocation_line, pseudo_method)
+        replace_instance_exec_invocation_line!(e.backtrace || [], instance_exec_invocation_line, pseudo_method)
         raise e
       end
 

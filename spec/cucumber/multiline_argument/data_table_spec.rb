@@ -236,7 +236,7 @@ module Cucumber
             end
           end
 
-          it 'should be able to diff when the left table is empty' do
+          it 'is able to diff when the left table is empty' do
             t1 = described_class.from([[]])
             t2 = described_class.from(%(
               |a|b|c|

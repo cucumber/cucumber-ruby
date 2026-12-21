@@ -517,7 +517,7 @@ RSpec.describe Cucumber::Cli::Options do
       it 'does not enable publishing when CUCUMBER_PUBLISH_ENABLED=false' do
         with_env('CUCUMBER_PUBLISH_ENABLED', 'false') do
           after_parsing('') do
-            expect(@options[:publish_enabled]).to be nil
+            expect(@options[:publish_enabled]).to be_nil
           end
         end
       end

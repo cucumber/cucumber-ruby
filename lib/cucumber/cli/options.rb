@@ -436,7 +436,7 @@ module Cucumber
       end
 
       def set_option(option, value = nil)
-        @options[option] = value.nil? ? true : value
+        @options[option] = value.nil? || value
       end
 
       def set_dry_run_and_duration

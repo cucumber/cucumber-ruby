@@ -18,7 +18,7 @@ module Cucumber
         | account | description | amount |
         | INT-100 | Taxi        | 114    |
         | CUC-101 | Peeler      | 22     |
-          ))).to be_kind_of(MultilineArgument::DataTable)
+          ))).to be_a(MultilineArgument::DataTable)
         end
       end
 
