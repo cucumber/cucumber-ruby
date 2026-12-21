@@ -46,7 +46,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rubocop', '~> 1.85.1'
   s.add_development_dependency 'rubocop-packaging', '~> 0.6.0'
   s.add_development_dependency 'rubocop-rake', '~> 0.7.0'
-  s.add_development_dependency 'rubocop-rspec', '~> 3.8.0'
+  s.add_development_dependency 'rubocop-rspec', '~> 3.11.0'
   s.add_development_dependency 'simplecov', '~> 1.3.0'
   s.add_development_dependency 'webrick', '~> 1.8'
 
