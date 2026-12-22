@@ -214,13 +214,13 @@ module Cucumber
         end
 
         context 'with empty tables' do
-          it 'allows diffing empty tables' do
+          it 'allows calling `#diff!` on empty tables' do
             t1 = described_class.from([[]])
             t2 = described_class.from([[]])
             expect { t1.diff!(t2) }.not_to raise_error
           end
 
-          it 'is able to diff when the right table is empty' do
+          it 'allows calling `#diff!` when the comparison table is empty' do
             t1 = described_class.from(%(
               |a|b|c|
               |d|e|f|
@@ -236,7 +236,7 @@ module Cucumber
             end
           end
 
-          it 'is able to diff when the left table is empty' do
+          it 'allows calling `#diff!` when the source table is empty' do
             t1 = described_class.from([[]])
             t2 = described_class.from(%(
               |a|b|c|
