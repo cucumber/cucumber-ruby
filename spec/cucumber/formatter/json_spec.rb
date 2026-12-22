@@ -9,10 +9,10 @@ require 'json'
 RSpec.describe Cucumber::Formatter::Json do
   extend Cucumber::Formatter::SpecHelperDsl
   include Cucumber::Formatter::SpecHelper
+  let(:out) { StringIO.new }
 
   before do
-    @out = StringIO.new
-    @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out))
+    described_class.new(actual_runtime.configuration.with_options(out_stream: out))
     run_defined_feature
   end
 
@@ -25,7 +25,7 @@ RSpec.describe Cucumber::Formatter::Json do
     FEATURE
 
     it 'outputs the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -61,7 +61,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'outputs the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -103,7 +103,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'outputs the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%{
+      expect(load_normalised_json(out)).to eq JSON.parse(%{
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -146,7 +146,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'outputs the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%{
+      expect(load_normalised_json(out)).to eq JSON.parse(%{
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -188,7 +188,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'outputs the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -236,7 +236,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'the tags are included in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -317,7 +317,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'the comments are not included in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -394,7 +394,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'includes the doc string in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -434,7 +434,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'includes the output from the step in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -474,7 +474,7 @@ RSpec.describe Cucumber::Formatter::Json do
     FEATURE
 
     it 'includes the background in the json data each time it is executed' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -544,7 +544,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'includes the data from the step in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -587,7 +587,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'includes the file content in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -633,7 +633,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'includes all hooks except the around hook in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -700,7 +700,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'includes the around hook result in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%{
+      expect(load_normalised_json(out)).to eq JSON.parse(%{
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
@@ -744,7 +744,7 @@ RSpec.describe Cucumber::Formatter::Json do
     end
 
     it 'includes the doc string in the json data' do
-      expect(load_normalised_json(@out)).to eq JSON.parse(%(
+      expect(load_normalised_json(out)).to eq JSON.parse(%(
           [{"id": "banana-party",
             "uri": "spec.feature",
             "keyword": "Feature",
