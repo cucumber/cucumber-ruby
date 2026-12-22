@@ -363,7 +363,7 @@ module Cucumber
       end
 
       def cells_rows
-        @rows ||= cell_matrix.map do |cell_row|
+        @cells_rows ||= cell_matrix.map do |cell_row|
           Cells.new(self, cell_row)
         end
       end
@@ -496,7 +496,7 @@ module Cucumber
       end
 
       def clear_cache!
-        @hashes = @rows_hash = @column_names = @rows = @columns = nil
+        @hashes = @rows_hash = @column_names = @cells_rows = @columns = nil
       end
 
       def ensure_table(table_or_array)
