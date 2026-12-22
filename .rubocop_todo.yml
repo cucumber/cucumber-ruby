@@ -96,7 +96,7 @@ RSpec/ExpectInHook:
 # Offense count: 13
 RSpec/ExpectOutput:
   Exclude:
-    - 'spec/cucumber/formatter/interceptor_spec.rb'
+    - 'spec/cucumber/formatter/interceptor/pipe_spec.rb'
 
 # Offense count: 5
 # Configuration parameters: Max, AllowedIdentifiers, AllowedPatterns.
@@ -110,18 +110,10 @@ RSpec/IndexedLet:
 RSpec/InstanceVariable:
   Exclude:
     - 'spec/cucumber/cli/options_spec.rb'
-    - 'spec/cucumber/formatter/interceptor_spec.rb'
+    - 'spec/cucumber/formatter/interceptor/pipe_spec.rb'
     - 'spec/cucumber/formatter/json_spec.rb'
     - 'spec/cucumber/step_match_spec.rb'
     - 'spec/support/shared_context/http_server.rb'
-
-# Offense count: 4
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: have_received, receive
-RSpec/MessageSpies:
-  Exclude:
-    - 'spec/cucumber/formatter/io_http_buffer_spec.rb'
-    - 'spec/cucumber/runtime/hooks_examples.rb'
 
 # Offense count: 14
 RSpec/MissingExampleGroupArgument:
@@ -173,19 +165,11 @@ RSpec/RepeatedExample:
     - 'spec/cucumber/formatter/rerun_spec.rb'
     - 'spec/cucumber/world/pending_spec.rb'
 
-# Offense count: 2
-# Configuration parameters: CustomTransform, IgnoreMethods, IgnoreMetadata, InflectorPath, EnforcedInflector.
-# SupportedInflectors: default, active_support
-RSpec/SpecFilePathFormat:
-  Exclude:
-    - 'spec/cucumber/cli/rerun_spec.rb'
-    - 'spec/cucumber/formatter/interceptor_spec.rb'
-
 # Offense count: 7
 RSpec/StubbedMock:
   Exclude:
     - 'spec/cucumber/cli/configuration_spec.rb'
-    - 'spec/cucumber/formatter/interceptor_spec.rb'
+    - 'spec/cucumber/formatter/interceptor/pipe_spec.rb'
     - 'spec/cucumber/runtime/meta_message_builder_spec.rb'
 
 # Offense count: 53
@@ -205,11 +189,6 @@ RSpec/VerifiedDoubles:
     - 'spec/cucumber/running_test_case_spec.rb'
     - 'spec/cucumber/runtime/support_code_spec.rb'
     - 'spec/cucumber/world/pending_spec.rb'
-
-# Offense count: 3
-Style/ClassVars:
-  Exclude:
-    - 'spec/cucumber/glue/step_definition_spec.rb'
 
 # Offense count: 7
 # Configuration parameters: AllowedVariables.

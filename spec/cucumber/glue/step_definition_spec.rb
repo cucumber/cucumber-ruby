@@ -19,7 +19,6 @@ module Cucumber
 
       before do
         registry.begin_scenario(test_case)
-        @@inside = nil
       end
 
       def run_step(text)
@@ -31,21 +30,23 @@ module Cucumber
       end
 
       it 'allows calling of other steps' do
+        inside = nil
         dsl.Given('Outside') { step 'Inside' }
-        dsl.Given('Inside') { @@inside = true }
+        dsl.Given('Inside') { inside = true }
 
         run_step 'Outside'
 
-        expect(@@inside).to be true
+        expect(inside).to be true
       end
 
       it 'allows calling of other steps with inline arg' do
+        inside = nil
         dsl.Given('Outside') { step 'Inside', table([['inside']]) }
-        dsl.Given('Inside') { |t| @@inside = t.raw[0][0] }
+        dsl.Given('Inside') { |t| inside = t.raw[0][0] }
 
         run_step 'Outside'
 
-        expect(@@inside).to eq('inside')
+        expect(inside).to eq('inside')
       end
 
       context 'when mapping to world methods' do
