@@ -130,7 +130,7 @@ module Cucumber
           .to receive_messages(
             directory?: false,
             file?: true,
-            read: "cucumber.feature:1:3\n cucumber.feature:5 cucumber.feature:10\n"\
+            read: "cucumber.feature:1:3\ncucumber.feature:5 cucumber.feature:10\n"\
                   "domain folder/different cuke.feature:134 domain folder/cuke.feature:1\n"\
                   'domain folder/different cuke.feature:4:5 bar.feature'
           )

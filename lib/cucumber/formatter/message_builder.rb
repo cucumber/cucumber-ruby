@@ -60,39 +60,28 @@ module Cucumber
       end
 
       def on_attach_called(event)
-        attachment_data =
-          if @current_test_run_hook_started_id.nil?
-            {
-              test_step_id: @current_test_step_id,
-              test_case_started_id: @current_test_case_started_id,
-              media_type: event.media_type,
-              file_name: event.filename,
-              timestamp: time_to_timestamp(Time.now)
-            }
-          else
-            {
-              test_run_hook_started_id: @current_test_run_hook_started_id,
-              media_type: event.media_type,
-              file_name: event.filename,
-              timestamp: time_to_timestamp(Time.now)
-            }
-          end
-
-        streamed_file = event.src.encoding == Encoding::BINARY
-
-        if streamed_file
-          attachment_data[:content_encoding] = Cucumber::Messages::AttachmentContentEncoding::BASE64
-          attachment_data[:body] = Base64.strict_encode64(event.src)
-        else
-          attachment_data[:content_encoding] = Cucumber::Messages::AttachmentContentEncoding::IDENTITY
-          attachment_data[:body] = event.src.is_a?(Hash) ? event.src.to_json : event.src
-        end
+        attachment_data = attachment_ids.merge(media_type: event.media_type, file_name: event.filename, timestamp: time_to_timestamp(Time.now))
+        attachment_data.merge!(attachment_content(event.src))
 
         message = Cucumber::Messages::Envelope.new(attachment: Cucumber::Messages::Attachment.new(**attachment_data))
         @config.event_bus.envelope(message)
       end
 
       private
+
+      def attachment_content(src)
+        if src.encoding == Encoding::BINARY
+          { content_encoding: Cucumber::Messages::AttachmentContentEncoding::BASE64, body: Base64.strict_encode64(src) }
+        else
+          { content_encoding: Cucumber::Messages::AttachmentContentEncoding::IDENTITY, body: src.is_a?(Hash) ? src.to_json : src }
+        end
+      end
+
+      def attachment_ids
+        return { test_run_hook_started_id: @current_test_run_hook_started_id } unless @current_test_run_hook_started_id.nil?
+
+        { test_step_id: @current_test_step_id, test_case_started_id: @current_test_case_started_id }
+      end
 
       def on_hook_test_step_created(event)
         # Set iVar value for `hook_id`
@@ -112,13 +101,11 @@ module Cucumber
       end
 
       def on_test_case_ready(event)
-        # Use iVar value for `pickle_id`
-        pickle_id = @pickle_id_by_test_case_id.fetch(event.test_case.id)
-
         message = Cucumber::Messages::Envelope.new(
           test_case: Cucumber::Messages::TestCase.new(
             id: event.test_case.id,
-            pickle_id: pickle_id,
+            # Use iVar value for `pickle_id`
+            pickle_id: @pickle_id_by_test_case_id.fetch(event.test_case.id),
             test_steps: event.test_case.test_steps.map { |step| test_step_to_message(step) },
             test_run_started_id: @test_run_started_id
           )

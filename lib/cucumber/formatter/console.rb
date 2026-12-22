@@ -76,18 +76,11 @@ module Cucumber
       end
 
       def print_statistics(duration, config, counts, issues)
-        if issues.any?
-          @io.puts issues.to_s
-          @io.puts
-        end
+        @io.puts(issues.to_s, '') if issues.any?
 
         @io.puts counts.to_s
         @io.puts(format_duration(duration)) if duration && config.duration?
-
-        if config.randomize?
-          @io.puts
-          @io.puts "Randomized with seed #{config.seed}"
-        end
+        @io.puts('', "Randomized with seed #{config.seed}") if config.randomize?
 
         @io.flush
       end

@@ -28,32 +28,19 @@ module Cucumber
         runtime = runtime(existing_runtime)
 
         runtime.run!
-        if Cucumber.wants_to_quit
-          exit_unable_to_finish
-        elsif runtime.failure?
-          exit_tests_failed
-        else
-          exit_ok
-        end
+        exit_for(runtime)
       rescue SystemExit => e
         @kernel.exit(e.status)
       rescue FileNotFoundException => e
-        @err.puts(e.message)
-        @err.puts("Couldn't open #{e.path}")
-        exit_unable_to_finish
+        abort_with(e.message, "Couldn't open #{e.path}")
       rescue FeatureFolderNotFoundException => e
-        @err.puts("#{e.message}. You can use `cucumber --init` to get started.")
-        exit_unable_to_finish
+        abort_with("#{e.message}. You can use `cucumber --init` to get started.")
       rescue ProfilesNotDefinedError, YmlLoadError, ProfileNotFound => e
-        @err.puts(e.message)
-        exit_unable_to_finish
+        abort_with(e.message)
       rescue Errno::EACCES, Errno::ENOENT => e
-        @err.puts("#{e.message} (#{e.class})")
-        exit_unable_to_finish
+        abort_with("#{e.message} (#{e.class})")
       rescue Exception => e
-        @err.puts("#{e.message} (#{e.class})")
-        @err.puts(e.backtrace.join("\n"))
-        exit_unable_to_finish
+        abort_with("#{e.message} (#{e.class})", e.backtrace.join("\n"))
       end
 
       def configuration
@@ -64,6 +51,21 @@ module Cucumber
       end
 
       private
+
+      def abort_with(*messages)
+        @err.puts(*messages)
+        exit_unable_to_finish
+      end
+
+      def exit_for(runtime)
+        if Cucumber.wants_to_quit
+          exit_unable_to_finish
+        elsif runtime.failure?
+          exit_tests_failed
+        else
+          exit_ok
+        end
+      end
 
       def exit_ok
         @kernel.exit 0

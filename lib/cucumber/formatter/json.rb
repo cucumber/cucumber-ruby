@@ -26,9 +26,8 @@ module Cucumber
       end
 
       def on_test_case_started(event)
-        test_case = event.test_case
-        builder = Builder.new(test_case, @ast_lookup)
-        unless same_feature_as_previous_test_case?(test_case)
+        builder = Builder.new(event.test_case, @ast_lookup)
+        unless same_feature_as_previous_test_case?(event.test_case)
           @feature_hash = builder.feature_hash
           @feature_hashes << @feature_hash
         end

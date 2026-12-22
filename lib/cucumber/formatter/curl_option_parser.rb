@@ -20,8 +20,7 @@ module Cucumber
       def parse
         args = Shellwords.split(@options)
 
-        until args.empty?
-          arg = args.shift
+        while (arg = args.shift)
           case arg
           when '-X', '--request' then @http_method = remove_arg_for(args, arg)
           when '-H' then @headers.merge!(parse_header(remove_arg_for(args, arg)))
