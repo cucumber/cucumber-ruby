@@ -2,6 +2,7 @@
 
 require 'cucumber/formatter/rerun'
 require 'cucumber/core'
+require 'cucumber/hooks'
 require 'cucumber/core/gherkin/writer'
 require 'support/standard_step_actions'
 require 'cucumber/configuration'
@@ -95,6 +96,35 @@ module Cucumber
           config.event_bus.test_run_finished
 
           expect(io.string).to eq('')
+        end
+      end
+
+      context 'when an around hook fails but every step passes' do
+        it 'prints the location of the failed scenario' do
+          gherkin = gherkin('foo.feature') do
+            feature do
+              scenario do
+                step 'passing'
+              end
+            end
+          end
+
+          failing_around_hook = Class.new(Cucumber::Core::Filter.new) do
+            define_method(:test_case) do |test_case|
+              hook = Cucumber::Hooks.around_hook do |run_scenario|
+                run_scenario.call
+                raise 'around hook failure'
+              end
+              test_case.with_around_hooks([hook]).describe_to(receiver)
+            end
+          end
+
+          described_class.new(config)
+          MessageBuilder.new(config)
+          execute [gherkin], [StandardStepActions.new, failing_around_hook.new, Filters::BroadcastTestRunStartedEvent.new(config), Filters::BroadcastTestCaseReadyEvent.new(config)], config.event_bus
+          config.event_bus.test_run_finished
+
+          expect(io.string).to eq('foo.feature:3')
         end
       end
 
