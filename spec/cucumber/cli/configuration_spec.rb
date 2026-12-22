@@ -126,7 +126,7 @@ RSpec.describe Cucumber::Cli::Configuration do
     end
 
     it 'issues a helpful error message when no YAML file exists and a profile is specified' do
-      expect(File).to receive(:exist?).with('cucumber.yml').and_return(false)
+      allow(File).to receive(:exist?).with('cucumber.yml').and_return(false)
 
       expect { config.parse!(%w[--profile i_do_not_exist]) }.to raise_error(/cucumber\.yml was not found/)
     end
@@ -146,7 +146,7 @@ RSpec.describe Cucumber::Cli::Configuration do
     it 'issues a helpful error message when cucumber.yml can not be parsed' do
       given_cucumber_yml_defined_as('input that causes an exception in YAML loading')
 
-      expect(YAML).to receive(:load).and_raise(ArgumentError)
+      allow(YAML).to receive(:load).and_raise(ArgumentError)
       expect { config.parse!([]) }.to raise_error(/cucumber.yml was found, but could not be parsed. Please refer to cucumber's documentation on correct profile usage./)
     end
 

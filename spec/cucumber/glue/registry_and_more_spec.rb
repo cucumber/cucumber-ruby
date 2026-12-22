@@ -25,21 +25,21 @@ module Cucumber
           FileUtils.rm_rf('docs3.md')
         end
 
-        let(:value1) do
+        let(:foo_with_value_one) do
           <<~STRING
             class Foo
               def self.value; 1; end
             end
           STRING
         end
-        let(:value2) do
+        let(:foo_with_value_two) do
           <<~STRING
             class Foo
               def self.value; 2; end
             end
           STRING
         end
-        let(:value3) do
+        let(:foo_with_value_three) do
           <<~STRING
             class Foo
               def self.value; 3; end
@@ -55,17 +55,17 @@ module Cucumber
 
         context 'when not specifying the loading strategy' do
           it 'does not re-load the file when called multiple times' do
-            a_file_called('tmp1.rb') { value1 }
+            a_file_called('tmp1.rb') { foo_with_value_one }
             registry.load_code_file('tmp1.rb')
-            a_file_called('tmp1.rb') { value2 }
+            a_file_called('tmp1.rb') { foo_with_value_two }
             registry.load_code_file('tmp1.rb')
 
             expect(Foo.value).to eq(1)
           end
 
           it 'only loads ruby files' do
-            a_file_called('tmp1.rb') { value1 }
-            a_file_called('docs1.md') { value3 }
+            a_file_called('tmp1.rb') { foo_with_value_one }
+            a_file_called('docs1.md') { foo_with_value_three }
             registry.load_code_file('tmp1.rb')
             registry.load_code_file('docs1.md')
 

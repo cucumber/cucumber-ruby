@@ -84,7 +84,7 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
     let(:pi) { described_class.new(pipe) }
 
     it 'writes arguments to the original pipe' do
-      expect(pipe).to receive(:write).with(buffer) { buffer.size }
+      allow(pipe).to receive(:write).with(buffer) { buffer.size }
       expect(pi.write(buffer)).to eq(buffer.length)
     end
 
@@ -114,7 +114,7 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
     let(:pi) { described_class.new(pipe) }
 
     it 'passes #tty? to the original pipe' do
-      expect(pipe).to receive(:tty?).and_return(true)
+      allow(pipe).to receive(:tty?).and_return(true)
       expect(pi.tty?).to be true
     end
   end

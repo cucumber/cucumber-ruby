@@ -87,23 +87,10 @@ RSpec/ExpectActual:
     - 'spec/cucumber/cli/configuration_spec.rb'
     - 'spec/cucumber/step_match_spec.rb'
 
-# Offense count: 4
-RSpec/ExpectInHook:
-  Exclude:
-    - 'spec/cucumber/multiline_argument/data_table_spec.rb'
-    - 'spec/cucumber/runtime/meta_message_builder_spec.rb'
-
 # Offense count: 13
 RSpec/ExpectOutput:
   Exclude:
     - 'spec/cucumber/formatter/interceptor/pipe_spec.rb'
-
-# Offense count: 5
-# Configuration parameters: Max, AllowedIdentifiers, AllowedPatterns.
-RSpec/IndexedLet:
-  Exclude:
-    - 'spec/cucumber/filters/retry_spec.rb'
-    - 'spec/cucumber/glue/registry_and_more_spec.rb'
 
 # Offense count: 47
 # Configuration parameters: AssignmentOnly.
@@ -164,13 +151,6 @@ RSpec/RepeatedExample:
     - 'spec/cucumber/formatter/fail_fast_spec.rb'
     - 'spec/cucumber/formatter/rerun_spec.rb'
     - 'spec/cucumber/world/pending_spec.rb'
-
-# Offense count: 7
-RSpec/StubbedMock:
-  Exclude:
-    - 'spec/cucumber/cli/configuration_spec.rb'
-    - 'spec/cucumber/formatter/interceptor/pipe_spec.rb'
-    - 'spec/cucumber/runtime/meta_message_builder_spec.rb'
 
 # Offense count: 53
 # Configuration parameters: IgnoreNameless, IgnoreSymbolicNames.

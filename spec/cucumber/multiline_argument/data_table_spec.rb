@@ -434,7 +434,6 @@ module Cucumber
               | a | b |
               | c | d |
             ))
-            expect(@t).not_to be_nil
           end
 
           it 'raises on missing rows' do

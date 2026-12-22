@@ -56,7 +56,7 @@ RSpec.describe Cucumber::Runtime::MetaMessageBuilder do
     context 'when running on a CI system without git data' do
       subject { described_class.build_meta_message.ci }
 
-      before { expect(Cucumber::CiEnvironment).to receive(:detect_ci_environment).and_return(ci_data) }
+      before { allow(Cucumber::CiEnvironment).to receive(:detect_ci_environment).and_return(ci_data) }
 
       let(:ci_data) do
         {
@@ -84,7 +84,7 @@ RSpec.describe Cucumber::Runtime::MetaMessageBuilder do
     context 'when running on a CI system with git data' do
       subject { described_class.build_meta_message.ci.git }
 
-      before { expect(Cucumber::CiEnvironment).to receive(:detect_ci_environment).and_return(ci_data) }
+      before { allow(Cucumber::CiEnvironment).to receive(:detect_ci_environment).and_return(ci_data) }
 
       let(:ci_data) do
         {
@@ -119,7 +119,7 @@ RSpec.describe Cucumber::Runtime::MetaMessageBuilder do
     context 'when not running on a CI system' do
       subject { described_class.build_meta_message.ci }
 
-      before { expect(Cucumber::CiEnvironment).to receive(:detect_ci_environment).and_return(ci_data) }
+      before { allow(Cucumber::CiEnvironment).to receive(:detect_ci_environment).and_return(ci_data) }
 
       let(:ci_data) { nil }
 
