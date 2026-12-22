@@ -8,23 +8,16 @@ module Cucumber
       class << self
         def parse(options)
           args = Shellwords.split(options)
-
-          url = nil
           http_method = 'PUT'
           headers = {}
+          url = nil
 
           until args.empty?
             arg = args.shift
             case arg
-            when '-X', '--request'
-              http_method = remove_arg_for(args, arg)
-            when '-H'
-              header_arg = remove_arg_for(args, arg)
-              headers = headers.merge(parse_header(header_arg))
-            else
-              raise StandardError, "#{options} was not a valid curl command. Can't set url to #{arg} it is already set to #{url}" if url
-
-              url = arg
+            when '-X', '--request' then http_method = remove_arg_for(args, arg)
+            when '-H' then headers = headers.merge(parse_header(remove_arg_for(args, arg)))
+            else url = next_url(options, url, arg)
             end
           end
           raise StandardError, "#{options} was not a valid curl command" unless url
@@ -34,10 +27,10 @@ module Cucumber
 
         private
 
-        def remove_arg_for(args, arg)
-          return args.shift unless args.empty?
+        def next_url(options, url, arg)
+          raise StandardError, "#{options} was not a valid curl command. Can't set url to #{arg} it is already set to #{url}" if url
 
-          raise StandardError, "Missing argument for #{arg}"
+          arg
         end
 
         def parse_header(header_arg)
@@ -45,6 +38,12 @@ module Cucumber
           raise StandardError, "#{header_arg} was not a valid header" unless parts.length == 2
 
           { parts[0].strip => parts[1].strip }
+        end
+
+        def remove_arg_for(args, arg)
+          return args.shift unless args.empty?
+
+          raise StandardError, "Missing argument for #{arg}"
         end
       end
     end
