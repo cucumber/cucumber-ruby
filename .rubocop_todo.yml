@@ -92,11 +92,10 @@ RSpec/ExpectOutput:
   Exclude:
     - 'spec/cucumber/formatter/interceptor/pipe_spec.rb'
 
-# Offense count: 18
+# Offense count: 8
 # Configuration parameters: AssignmentOnly.
 RSpec/InstanceVariable:
   Exclude:
-    - 'spec/cucumber/formatter/interceptor/pipe_spec.rb'
     - 'spec/support/shared_context/http_server.rb'
 
 # Offense count: 14

@@ -6,15 +6,22 @@ require 'cucumber/formatter/interceptor'
 RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
   let(:pipe) { instance_spy(IO) }
 
+  around do |example|
+    original_stdout = $stdout
+    original_stderr = $stderr
+
+    example.run
+  ensure
+    $stdout = original_stdout
+    $stderr = original_stderr
+  end
+
   describe '#wrap!' do
     it 'raises an ArgumentError if its not passed :stderr/:stdout' do
       expect { described_class.wrap(:nonsense) }.to raise_error(ArgumentError)
     end
 
     context 'when passed :stderr' do
-      before { @stderr = $stderr }
-      after { $stderr = @stderr }
-
       it 'wraps $stderr' do
         wrapped = described_class.wrap(:stderr)
 
@@ -24,9 +31,6 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
     end
 
     context 'when passed :stdout' do
-      before { @stdout = $stdout }
-      after { $stdout = @stdout }
-
       it 'wraps $stdout' do
         wrapped = described_class.wrap(:stdout)
 
@@ -37,16 +41,11 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
   end
 
   describe '#unwrap!' do
-    before do
-      @stdout = $stdout
-      $stdout = pipe
-      @wrapped = described_class.wrap(:stdout)
-      @stderr = $stderr
-    end
+    let(:wrapped) { described_class.wrap(:stdout) }
 
-    after do
-      $stdout = @stdout
-      $stderr = @stderr
+    before do
+      $stdout = pipe
+      wrapped
     end
 
     it "raises an ArgumentError if it wasn't passed :stderr/:stdout" do
@@ -73,9 +72,9 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
     it 'disables the pipe bypass' do
       buffer = '(::)'
       described_class.unwrap!(:stdout)
-      @wrapped.write(buffer)
+      wrapped.write(buffer)
 
-      expect(@wrapped.buffer_string).not_to end_with(buffer)
+      expect(wrapped.buffer_string).not_to end_with(buffer)
     end
   end
 
@@ -100,15 +99,8 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
 
   describe '#method_missing' do
     before do
-      @stdout = $stdout
       $stdout = pipe
-      @wrapped = described_class.wrap(:stdout)
-      @stderr = $stderr
-    end
-
-    after do
-      $stdout = @stdout
-      $stderr = @stderr
+      described_class.wrap(:stdout)
     end
 
     let(:pi) { described_class.new(pipe) }
@@ -121,15 +113,8 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
 
   describe '#respond_to' do
     before do
-      @stdout = $stdout
       $stdout = pipe
-      @wrapped = described_class.wrap(:stdout)
-      @stderr = $stderr
-    end
-
-    after do
-      $stdout = @stdout
-      $stderr = @stderr
+      described_class.wrap(:stdout)
     end
 
     let(:pi) { described_class.wrap(:stderr) }
