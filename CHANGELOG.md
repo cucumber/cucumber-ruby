@@ -12,6 +12,10 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 ### Changed
 - Updated `cucumber-html-formatter` to v25
 
+### Fixed
+- Fixed approximately 30% of all the cop offenses for the entire repo (This is a large refactor and tidy up of the
+codebase to remove tech-debt and improve maintainability)
+
 ## [12.0.1] - 2026-10-27
 ### Added
 - Moved the version definition to `lib/cucumber/version.rb` and updated the gemspec to use `Cucumber::VERSION`
