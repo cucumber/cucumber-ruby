@@ -5,21 +5,21 @@ require 'spec_helper'
 module Cucumber
   RSpec.describe Configuration do
     describe '.default' do
-      subject { described_class.default }
+      subject(:configuration) { described_class.default }
 
       it 'has an autoload_code_paths containing the standard support and step_definitions folders' do
-        expect(subject.autoload_code_paths).to include('features/support')
-        expect(subject.autoload_code_paths).to include('features/step_definitions')
+        expect(configuration.autoload_code_paths).to include('features/support')
+        expect(configuration.autoload_code_paths).to include('features/step_definitions')
       end
     end
 
     describe 'with custom user options' do
       let(:user_options) { { autoload_code_paths: ['foo/bar/baz'] } }
 
-      subject { described_class.new(user_options) }
+      subject(:configuration) { described_class.new(user_options) }
 
       it 'allows you to override the defaults' do
-        expect(subject.autoload_code_paths).to eq ['foo/bar/baz']
+        expect(configuration.autoload_code_paths).to eq ['foo/bar/baz']
       end
     end
 

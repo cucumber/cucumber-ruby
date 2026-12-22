@@ -118,17 +118,12 @@ RSpec/MultipleExpectations:
 RSpec/MultipleMemoizedHelpers:
   Max: 10
 
-# Offense count: 41
+# Offense count: 14
 # Configuration parameters: EnforcedStyle, IgnoreSharedExamples.
 # SupportedStyles: always, named_only
 RSpec/NamedSubject:
   Exclude:
-    - 'spec/cucumber/cli/main_spec.rb'
-    - 'spec/cucumber/configuration_spec.rb'
-    - 'spec/cucumber/formatter/url_reporter_spec.rb'
     - 'spec/cucumber/rake/task_spec.rb'
-    - 'spec/cucumber/runtime/meta_message_builder_spec.rb'
-    - 'spec/cucumber/runtime/support_code_spec.rb'
 
 # Offense count: 6
 # Configuration parameters: AllowedGroups.

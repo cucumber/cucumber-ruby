@@ -3,7 +3,7 @@
 require 'yaml'
 
 RSpec.describe Cucumber::Cli::Main do
-  subject { described_class.new(args, stdout, stderr, kernel) }
+  subject(:main) { described_class.new(args, stdout, stderr, kernel) }
 
   let(:args)   { [] }
   let(:stdout) { StringIO.new }
@@ -24,7 +24,7 @@ RSpec.describe Cucumber::Cli::Main do
       let(:existing_runtime) { double('runtime').as_null_object }
 
       def do_execute
-        subject.execute!(existing_runtime)
+        main.execute!(existing_runtime)
       end
 
       it 'configures that runtime' do
@@ -63,7 +63,7 @@ RSpec.describe Cucumber::Cli::Main do
 
         expect(kernel).to receive(:exit).with(2)
 
-        subject.execute!
+        main.execute!
       end
     end
 
@@ -81,7 +81,7 @@ RSpec.describe Cucumber::Cli::Main do
 
         expect(kernel).to receive(:exit).with(0)
 
-        subject.execute!(runtime)
+        main.execute!(runtime)
 
         pattern = /Thread TID.+trap_thread_dump_signal/
 
@@ -102,7 +102,7 @@ RSpec.describe Cucumber::Cli::Main do
       allow(configuration).to receive(:parse!).and_raise(exception_klass.new('error message'))
       allow(kernel).to receive(:exit).with(2)
 
-      subject.execute!
+      main.execute!
 
       expect(stderr.string).to eq "error message\n"
     end
