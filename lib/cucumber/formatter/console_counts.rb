@@ -33,9 +33,9 @@ module Cucumber
       def status_counts(summary)
         counts =
           Cucumber::Core::Test::Result::BooleanMethods::TYPES
-            .map { |status| [status, summary.total(status)] }
-            .select { |_status, count| count.positive? }
-            .map { |status, count| format_string("#{count} #{status}", status) }
+          .map { |status| [status, summary.total(status)] }
+          .select { |_status, count| count.positive? }
+          .map { |status, count| format_string("#{count} #{status}", status) }
         "(#{counts.join(', ')})" if counts.any?
       end
     end
