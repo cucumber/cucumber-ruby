@@ -16,7 +16,7 @@ module Cucumber
         @formatter = described_class.new(actual_runtime.configuration.with_options(error_stream: @err))
       end
 
-      context 'passing scenario' do
+      context 'with a passing scenario' do
         define_feature <<-FEATURE
       Feature: Banana party
         FEATURE

@@ -378,7 +378,7 @@ module Cucumber
         end
       end
 
-      context 'In --expand mode' do
+      context 'when in --expand mode' do
         let(:runtime) { Runtime.new(expand: true) }
 
         before do

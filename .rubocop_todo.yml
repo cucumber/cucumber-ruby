@@ -75,17 +75,6 @@ RSpec/AnyInstance:
   Exclude:
     - 'spec/cucumber/cli/main_spec.rb'
 
-# Offense count: 5
-# Configuration parameters: Prefixes, AllowedPatterns.
-# Prefixes: when, with, without
-RSpec/ContextWording:
-  Exclude:
-    - 'spec/cucumber/filters/tag_limits_spec.rb'
-    - 'spec/cucumber/formatter/http_io_spec.rb'
-    - 'spec/cucumber/formatter/junit_spec.rb'
-    - 'spec/cucumber/formatter/publish_banner_printer_spec.rb'
-    - 'spec/support/shared_context/http_server.rb'
-
 # Offense count: 67
 # Configuration parameters: CountAsOne.
 RSpec/ExampleLength:

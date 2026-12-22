@@ -13,7 +13,7 @@ module Cucumber
     end
 
     RSpec.describe IOHTTPBuffer do
-      include_context 'an HTTP server accepting file requests'
+      include_context 'with an HTTP server accepting file requests'
 
       let(:report_size) { 10_000_000 }
       let(:sent_body) { 'X' * report_size }
