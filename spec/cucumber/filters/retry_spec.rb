@@ -15,7 +15,7 @@ RSpec.describe Cucumber::Filters::Retry do
 
   let(:configuration) { Cucumber::Configuration.new(retry: 2, retry_total: retry_total) }
   let(:retry_total) { Float::INFINITY }
-  let(:test_case) { Cucumber::Core::Test::Case.new(double, double, [double('test steps')], double, double, [], double) }
+  let(:test_case) { Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:9', parent_locations: nil, tags: [], language: double) }
   let(:receiver) { double('receiver').as_null_object }
   let(:filter) { described_class.new(configuration, receiver) }
   let(:fail) { Cucumber::Events::AfterTestCase.new(test_case, double('result', failed?: true, ok?: false)) }
@@ -106,10 +106,10 @@ RSpec.describe Cucumber::Filters::Retry do
   context 'with too many failing tests' do
     let(:retry_total) { 1 }
     let(:first_failing_test_case) do
-      Cucumber::Core::Test::Case.new(double, double, [double('test steps')], 'test.rb:1', nil, [], double)
+      Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:1', parent_locations: nil, tags: [], language: double)
     end
     let(:second_failing_test_case) do
-      Cucumber::Core::Test::Case.new(double, double, [double('test steps')], 'test.rb:9', nil, [], double)
+      Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:9', parent_locations: nil, tags: [], language: double)
     end
 
     it 'stops retrying tests' do

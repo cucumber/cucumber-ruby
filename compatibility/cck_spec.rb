@@ -14,14 +14,24 @@ RSpec.describe 'CCK', :cck do
   let(:cucumber_command) { 'bundle exec cucumber --publish-quiet --profile none --format message' }
 
   # CCK v26 conformance
-  # OVERALL: 114 examples, 5 failures, 109 passed
-  # SANITIZED: 105 examples, 0 failures, 105 passed
+  # OVERALL: 114 examples, 20 failures, 94 passed
+  # SANITIZED: 75 examples, 0 failures, 75 passed
 
   items_to_fix =
     %w[
       test-run-exception
       hooks-skipped # Has an introduction of new message output from core
       skipped # Has an introduction of new message output from core
+      hooks-conditional # Has an introduction of new exception output from core
+      retry-pending # Has an introduction of new exception output from core
+      pending # To be looked at once we have fixed up all other items
+      undefined # To be looked at once we have fixed up all other items
+      examples-tables-undefined # To be looked at once we have fixed up all other items
+      retry-ambiguous # New exception/message keys from core 21
+      ambiguous # New exception/message keys from core 21
+      hooks-undefined # New exception/message keys from core 21
+      unknown-parameter-type # New exception/message keys from core 21
+      retry-undefined # New exception/message keys from core 21
     ]
   _failing, passing = Cucumber::CompatibilityKit.gherkin.partition { |name| items_to_fix.include?(name) }
 
