@@ -3,12 +3,10 @@
 RSpec.describe Cucumber::StepMatch do
   subject(:word) { '[[:word:]]' }
 
-  before do
-    @registry = Cucumber::Glue::RegistryAndMore.new(nil, Cucumber::Configuration.new)
-  end
+  let(:registry) { Cucumber::Glue::RegistryAndMore.new(nil, Cucumber::Configuration.new) }
 
   def stepdef(string_or_regexp)
-    Cucumber::Glue::StepDefinition.new('some-id', @registry, string_or_regexp, -> {}, {})
+    Cucumber::Glue::StepDefinition.new('some-id', registry, string_or_regexp, -> {}, {})
   end
 
   def step_match(regexp, name)

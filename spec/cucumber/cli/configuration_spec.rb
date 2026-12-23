@@ -10,8 +10,7 @@ RSpec.describe Cucumber::Cli::Configuration do
   end
 
   def given_the_following_files(*files)
-    allow(File).to receive(:directory?).and_return(true)
-    allow(File).to receive(:file?).and_return(true)
+    allow(File).to receive_messages(directory?: true, file?: true)
     allow(Dir).to receive(:[]) { files }
   end
 
@@ -127,7 +126,7 @@ RSpec.describe Cucumber::Cli::Configuration do
     end
 
     it 'issues a helpful error message when no YAML file exists and a profile is specified' do
-      expect(File).to receive(:exist?).with('cucumber.yml').and_return(false)
+      allow(File).to receive(:exist?).with('cucumber.yml').and_return(false)
 
       expect { config.parse!(%w[--profile i_do_not_exist]) }.to raise_error(/cucumber\.yml was not found/)
     end
@@ -147,7 +146,7 @@ RSpec.describe Cucumber::Cli::Configuration do
     it 'issues a helpful error message when cucumber.yml can not be parsed' do
       given_cucumber_yml_defined_as('input that causes an exception in YAML loading')
 
-      expect(YAML).to receive(:load).and_raise(ArgumentError)
+      allow(YAML).to receive(:load).and_raise(ArgumentError)
       expect { config.parse!([]) }.to raise_error(/cucumber.yml was found, but could not be parsed. Please refer to cucumber's documentation on correct profile usage./)
     end
 
@@ -281,7 +280,7 @@ RSpec.describe Cucumber::Cli::Configuration do
   it 'associates --out to previous --format' do
     config.parse!(%w[--format progress --out file1 --format profile --out file2])
 
-    expect(config.formats).to match_array([['progress', {}, 'file1'], ['profile', {}, 'file2']])
+    expect(config.formats).to contain_exactly(['progress', {}, 'file1'], ['profile', {}, 'file2'])
   end
 
   it 'accepts same --format options with same --out streams and keep only one' do
@@ -293,7 +292,7 @@ RSpec.describe Cucumber::Cli::Configuration do
   it 'accepts same --format options with different --out streams' do
     config.parse!(%w[--format json --out file1 --format json --out file2])
 
-    expect(config.formats).to match_array([['json', {}, 'file1'], ['json', {}, 'file2']])
+    expect(config.formats).to contain_exactly(['json', {}, 'file1'], ['json', {}, 'file2'])
   end
 
   it 'accepts --color option' do

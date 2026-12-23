@@ -10,14 +10,14 @@ module Cucumber
       extend SpecHelperDsl
       include SpecHelper
 
-      before(:each) do
+      before do
         Cucumber::Term::ANSIColor.coloring = false
         @out = StringIO.new
         @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out))
       end
 
       describe 'given a single feature' do
-        before(:each) do
+        before do
           run_defined_feature
         end
 

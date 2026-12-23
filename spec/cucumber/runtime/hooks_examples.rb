@@ -19,17 +19,18 @@ RSpec.shared_examples 'events are fired when applying hooks' do
   end
 
   it 'fires a :hook_test_step_created event for each created step' do
-    subject.apply_to(test_case)
+    expect(event_bus).to receive(:hook_test_step_created)
 
-    expect(event_bus).to have_received(:hook_test_step_created)
+    subject.apply_to(test_case)
   end
 
   context 'when multiple hooks are applied' do
     let(:hooks) { [hook, hook, hook] }
 
     it 'fires a :hook_test_step_created event for each step' do
+      expect(event_bus).to receive(:hook_test_step_created).exactly(3).times
+
       subject.apply_to(test_case)
-      expect(event_bus).to have_received(:hook_test_step_created).exactly(3).times
     end
   end
 end

@@ -5,28 +5,27 @@ require 'spec_helper'
 module Cucumber
   RSpec.describe Configuration do
     describe '.default' do
-      subject { described_class.default }
+      subject(:configuration) { described_class.default }
 
       it 'has an autoload_code_paths containing the standard support and step_definitions folders' do
-        expect(subject.autoload_code_paths).to include('features/support')
-        expect(subject.autoload_code_paths).to include('features/step_definitions')
+        expect(configuration.autoload_code_paths).to include('features/support')
+        expect(configuration.autoload_code_paths).to include('features/step_definitions')
       end
     end
 
     describe 'with custom user options' do
       let(:user_options) { { autoload_code_paths: ['foo/bar/baz'] } }
 
-      subject { described_class.new(user_options) }
+      subject(:configuration) { described_class.new(user_options) }
 
       it 'allows you to override the defaults' do
-        expect(subject.autoload_code_paths).to eq ['foo/bar/baz']
+        expect(configuration.autoload_code_paths).to eq ['foo/bar/baz']
       end
     end
 
     context 'when selecting the files to load' do
       def given_the_following_files(*files)
-        allow(File).to receive(:directory?).and_return(true)
-        allow(File).to receive(:file?).and_return(true)
+        allow(File).to receive_messages(directory?: true, file?: true)
         allow(Dir).to receive(:[]) { files }
       end
 
@@ -61,12 +60,19 @@ module Cucumber
       end
 
       it 'requires step defs in vendor/{plugins,gems}/*/cucumber/*.rb' do
-        given_the_following_files('/vendor/gems/gem_a/cucumber/bar.rb',
-                                  '/vendor/plugins/plugin_a/cucumber/foo.rb')
+        given_the_following_files(
+          '/vendor/gems/gem_a/cucumber/bar.rb',
+          '/vendor/plugins/plugin_a/cucumber/foo.rb'
+        )
 
         configuration = described_class.new
 
-        expect(configuration.step_defs_to_load).to eq(%w[/vendor/gems/gem_a/cucumber/bar.rb /vendor/plugins/plugin_a/cucumber/foo.rb])
+        expect(configuration.step_defs_to_load).to eq(
+          %w[
+            /vendor/gems/gem_a/cucumber/bar.rb
+            /vendor/plugins/plugin_a/cucumber/foo.rb
+          ]
+        )
       end
 
       describe '--exclude' do
@@ -79,9 +85,13 @@ module Cucumber
         end
 
         it 'excludes all ruby files that match the provided patterns from requiring' do
-          given_the_following_files('/features/support/foof.rb', '/features/support/bar.rb',
-                                    '/features/support/food.rb', '/features/blah.rb',
-                                    '/features/support/fooz.rb')
+          given_the_following_files(
+            '/features/support/foof.rb',
+            '/features/support/bar.rb',
+            '/features/support/food.rb',
+            '/features/blah.rb',
+            '/features/support/fooz.rb'
+          )
 
           configuration = described_class.new(excludes: [/foo[df]/, /blah/])
 
@@ -94,16 +104,16 @@ module Cucumber
       it 'preserves the order of the feature files' do
         configuration = described_class.new(paths: %w[b.feature c.feature a.feature])
 
-        expect(configuration.feature_files).to eq ['b.feature', 'c.feature', 'a.feature']
+        expect(configuration.feature_files).to eq(%w[b.feature c.feature a.feature])
       end
 
-      it 'searchs for all features in the specified directory' do
+      it 'searches for all features in the specified directory' do
         allow(File).to receive(:directory?).and_return(true)
         allow(Dir).to receive(:[]).with('feature_directory/**/*.feature').and_return(['cucumber.feature'])
 
         configuration = described_class.new(paths: %w[feature_directory/])
 
-        expect(configuration.feature_files).to eq ['cucumber.feature']
+        expect(configuration.feature_files).to eq(%w[cucumber.feature])
       end
 
       it 'defaults to the features directory when no feature file are provided' do
@@ -116,25 +126,28 @@ module Cucumber
       end
 
       it 'gets the feature files from the rerun file' do
-        allow(File).to receive(:directory?).and_return(false)
-        allow(File).to receive(:file?).and_return(true)
-        allow(File).to receive(:read).and_return(
-          "cucumber.feature:1:3\ncucumber.feature:5 cucumber.feature:10\n"\
-          "domain folder/different cuke.feature:134 domain folder/cuke.feature:1\n"\
-          'domain folder/different cuke.feature:4:5 bar.feature'
-        )
+        allow(File)
+          .to receive_messages(
+            directory?: false,
+            file?: true,
+            read: "cucumber.feature:1:3\ncucumber.feature:5 cucumber.feature:10\n"\
+                  "domain folder/different cuke.feature:134 domain folder/cuke.feature:1\n"\
+                  'domain folder/different cuke.feature:4:5 bar.feature'
+          )
 
         configuration = described_class.new(paths: %w[@rerun.txt])
 
-        expect(configuration.feature_files).to eq [
-          'cucumber.feature:1:3',
-          'cucumber.feature:5',
-          'cucumber.feature:10',
-          'domain folder/different cuke.feature:134',
-          'domain folder/cuke.feature:1',
-          'domain folder/different cuke.feature:4:5',
-          'bar.feature'
-        ]
+        expect(configuration.feature_files).to eq(
+          [
+            'cucumber.feature:1:3',
+            'cucumber.feature:5',
+            'cucumber.feature:10',
+            'domain folder/different cuke.feature:134',
+            'domain folder/cuke.feature:1',
+            'domain folder/different cuke.feature:4:5',
+            'bar.feature'
+          ]
+        )
       end
     end
 
@@ -143,7 +156,7 @@ module Cucumber
         old_out_stream = double('Old out_stream')
         new_out_stream = double('New out_stream')
         config = described_class.new(out_stream: old_out_stream).with_options(out_stream: new_out_stream)
-        expect(config.out_stream).to eq new_out_stream
+        expect(config.out_stream).to eq(new_out_stream)
       end
     end
   end

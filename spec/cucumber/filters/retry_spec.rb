@@ -105,24 +105,24 @@ RSpec.describe Cucumber::Filters::Retry do
 
   context 'with too many failing tests' do
     let(:retry_total) { 1 }
-    let(:always_failing_test_case1) do
+    let(:first_failing_test_case) do
       Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:1', parent_locations: nil, tags: [], language: double)
     end
-    let(:always_failing_test_case2) do
+    let(:second_failing_test_case) do
       Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:9', parent_locations: nil, tags: [], language: double)
     end
 
     it 'stops retrying tests' do
-      expect(receiver).to receive(:test_case).with(always_failing_test_case1) { |test_case|
+      expect(receiver).to receive(:test_case).with(first_failing_test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, fail_result)
       }.ordered.exactly(3).times
 
-      expect(receiver).to receive(:test_case).with(always_failing_test_case2) { |test_case|
+      expect(receiver).to receive(:test_case).with(second_failing_test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, fail_result)
       }.ordered.once
 
-      filter.test_case(always_failing_test_case1)
-      filter.test_case(always_failing_test_case2)
+      filter.test_case(first_failing_test_case)
+      filter.test_case(second_failing_test_case)
     end
   end
 end

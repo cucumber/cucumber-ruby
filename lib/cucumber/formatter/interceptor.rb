@@ -45,16 +45,12 @@ module Cucumber
 
         def self.unwrap!(pipe)
           validate_pipe pipe
-          wrapped = nil
           case pipe
           when :stdout
-            wrapped = $stdout
-            $stdout = wrapped.unwrap! if $stdout.respond_to?(:unwrap!)
+            $stdout.tap { |wrapped| $stdout = wrapped.unwrap! if wrapped.respond_to?(:unwrap!) }
           when :stderr
-            wrapped = $stderr
-            $stderr = wrapped.unwrap! if $stderr.respond_to?(:unwrap!)
+            $stderr.tap { |wrapped| $stderr = wrapped.unwrap! if wrapped.respond_to?(:unwrap!) }
           end
-          wrapped
         end
 
         def self.wrap(pipe)

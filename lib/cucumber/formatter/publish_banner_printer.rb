@@ -16,47 +16,7 @@ module Cucumber
       end
 
       def display_publish_ad(io)
-        display_banner(
-          [
-            [
-              'Share your Cucumber Report with your team at ',
-              link('https://reports.cucumber.io')
-            ],
-            '',
-            [
-              'Command line option:    ',
-              highlight('--publish')
-            ],
-            [
-              'Environment variable:   ',
-              highlight('CUCUMBER_PUBLISH_ENABLED'),
-              '=',
-              highlight('true')
-            ],
-            [
-              'cucumber.yml:           ',
-              highlight('default: --publish')
-            ],
-            '',
-            [
-              'More information at ',
-              link('https://cucumber.io/docs/cucumber/environment-variables/')
-            ],
-            '',
-            [
-              'To disable this message, specify ',
-              pre('CUCUMBER_PUBLISH_QUIET=true'),
-              ' or use the '
-            ],
-            [
-              pre('--publish-quiet'),
-              ' option. You can also add this to your ',
-              pre('cucumber.yml:')
-            ],
-            [pre('default: --publish-quiet')]
-          ],
-          io
-        )
+        display_banner([*enable_lines, '', *information_lines, '', *disable_lines], io)
       end
 
       def highlight(text)
@@ -69,6 +29,57 @@ module Cucumber
 
       def pre(text)
         [text, :bold]
+      end
+
+      private
+
+      def disable_lines
+        [
+          [
+            'To disable this message, specify ',
+            pre('CUCUMBER_PUBLISH_QUIET=true'),
+            ' or use the '
+          ],
+          [
+            pre('--publish-quiet'),
+            ' option. You can also add this to your ',
+            pre('cucumber.yml:')
+          ],
+          [pre('default: --publish-quiet')]
+        ]
+      end
+
+      def enable_lines
+        [
+          [
+            'Share your Cucumber Report with your team at ',
+            link('https://reports.cucumber.io')
+          ],
+          '',
+          [
+            'Command line option:    ',
+            highlight('--publish')
+          ],
+          [
+            'Environment variable:   ',
+            highlight('CUCUMBER_PUBLISH_ENABLED'),
+            '=',
+            highlight('true')
+          ],
+          [
+            'cucumber.yml:           ',
+            highlight('default: --publish')
+          ]
+        ]
+      end
+
+      def information_lines
+        [
+          [
+            'More information at ',
+            link('https://cucumber.io/docs/cucumber/environment-variables/')
+          ]
+        ]
       end
     end
   end
