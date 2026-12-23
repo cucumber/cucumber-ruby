@@ -331,14 +331,18 @@ module Cucumber
         end
 
         it 'inspects missing and surplus cells' do
-          t1 = described_class.from([
-                                      %w[name male lastname swedish],
-                                      %w[aslak true hellesøy false]
-                                    ])
-          t2 = described_class.from([
-                                      %w[name male lastname swedish],
-                                      ['aslak', true, 'hellesøy', false]
-                                    ])
+          t1 = described_class.from(
+            [
+              %w[name male lastname swedish],
+              %w[aslak true hellesøy false]
+            ]
+          )
+          t2 = described_class.from(
+            [
+              %w[name male lastname swedish],
+              ['aslak', true, 'hellesøy', false]
+            ]
+          )
           expect { t1.diff!(t2) }.to raise_error(DataTable::Different) do |error|
             expect(error.table.to_s(indent: 14, color: false)).to eq %{
               |     name  |     male       |     lastname |     swedish     |
@@ -381,17 +385,20 @@ module Cucumber
         end
 
         it 'allows header mapping before diffing' do
-          t1 = described_class.from([
-                                      %w[Name Male],
-                                      %w[aslak true]
-                                    ])
+          t1 = described_class.from(
+            [
+              %w[Name Male],
+              %w[aslak true]
+            ]
+          )
+          t2 = described_class.from(
+            [
+              %w[name male],
+              ['aslak', true]
+            ]
+          )
           t1 = t1.map_headers('Name' => 'name', 'Male' => 'male')
           t1 = t1.map_column('male') { |m| m == 'true' }
-
-          t2 = described_class.from([
-                                      %w[name male],
-                                      ['aslak', true]
-                                    ])
           t1.diff!(t2)
           expect(t1.to_s(indent: 12, color: false)).to eq %(
             |     name  |     male |
@@ -429,8 +436,8 @@ module Cucumber
         end
 
         describe 'raising' do
-          before do
-            @t = described_class.from(%(
+          let(:initial_table) do
+            described_class.from(%(
               | a | b |
               | c | d |
             ))
@@ -440,8 +447,8 @@ module Cucumber
             t = described_class.from(%(
               | a | b |
             ))
-            expect { @t.dup.diff!(t) }.to raise_error(DataTable::Different)
-            expect { @t.dup.diff!(t, missing_row: false) }.not_to raise_error
+            expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
+            expect { initial_table.dup.diff!(t, missing_row: false) }.not_to raise_error
           end
 
           it 'does not raise on surplus rows when surplus is at the end' do
@@ -450,8 +457,8 @@ module Cucumber
               | c | d |
               | e | f |
             ))
-            expect { @t.dup.diff!(t) }.to raise_error(DataTable::Different)
-            expect { @t.dup.diff!(t, surplus_row: false) }.not_to raise_error
+            expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
+            expect { initial_table.dup.diff!(t, surplus_row: false) }.not_to raise_error
           end
 
           it 'does not raise on surplus rows when surplus is interleaved' do
@@ -476,8 +483,8 @@ module Cucumber
               | a |
               | c |
             ))
-            expect { @t.dup.diff!(t) }.to raise_error(DataTable::Different)
-            expect { @t.dup.diff!(t, missing_col: false) }.not_to raise_error
+            expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
+            expect { initial_table.dup.diff!(t, missing_col: false) }.not_to raise_error
           end
 
           it 'does not raise on surplus columns' do
@@ -485,8 +492,8 @@ module Cucumber
               | a | b | x |
               | c | d | y |
             ))
-            expect { @t.dup.diff!(t) }.not_to raise_error
-            expect { @t.dup.diff!(t, surplus_col: true) }.to raise_error(DataTable::Different)
+            expect { initial_table.dup.diff!(t) }.not_to raise_error
+            expect { initial_table.dup.diff!(t, surplus_col: true) }.to raise_error(DataTable::Different)
           end
 
           it 'does not raise on misplaced columns' do
@@ -494,8 +501,8 @@ module Cucumber
               | b | a |
               | d | c |
             ))
-            expect { @t.dup.diff!(t) }.not_to raise_error
-            expect { @t.dup.diff!(t, misplaced_col: true) }.to raise_error(DataTable::Different)
+            expect { initial_table.dup.diff!(t) }.not_to raise_error
+            expect { initial_table.dup.diff!(t, misplaced_col: true) }.to raise_error(DataTable::Different)
           end
         end
 
