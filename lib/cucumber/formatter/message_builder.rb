@@ -69,18 +69,24 @@ module Cucumber
 
       private
 
-      def attachment_content(src)
-        if src.encoding == Encoding::BINARY
-          { content_encoding: Cucumber::Messages::AttachmentContentEncoding::BASE64, body: Base64.strict_encode64(src) }
+      def attachment_content(event_source)
+        if event_source.encoding == Encoding::BINARY
+          {
+            content_encoding: Cucumber::Messages::AttachmentContentEncoding::BASE64,
+            body: Base64.strict_encode64(event_source)
+          }
         else
-          { content_encoding: Cucumber::Messages::AttachmentContentEncoding::IDENTITY, body: src.is_a?(Hash) ? src.to_json : src }
+          {
+            content_encoding: Cucumber::Messages::AttachmentContentEncoding::IDENTITY,
+            body: event_source.is_a?(Hash) ? event_source.to_json : event_source
+          }
         end
       end
 
       def attachment_ids
-        return { test_run_hook_started_id: @current_test_run_hook_started_id } unless @current_test_run_hook_started_id.nil?
+        return { test_step_id: @current_test_step_id, test_case_started_id: @current_test_case_started_id } if @current_test_run_hook_started_id.nil?
 
-        { test_step_id: @current_test_step_id, test_case_started_id: @current_test_case_started_id }
+        { test_run_hook_started_id: @current_test_run_hook_started_id }
       end
 
       def on_hook_test_step_created(event)
