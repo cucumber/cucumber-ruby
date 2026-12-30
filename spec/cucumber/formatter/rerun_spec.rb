@@ -20,7 +20,7 @@ module Cucumber
       context 'when 2 scenarios fail in the same file' do
         it 'Prints the locations of the failed scenarios' do
           gherkin = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'failing'
               end
@@ -47,7 +47,7 @@ module Cucumber
       context 'with failures in multiple files' do
         it 'prints the location of the failed scenarios in each file' do
           foo = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'failing'
               end
@@ -63,7 +63,7 @@ module Cucumber
           end
 
           bar = gherkin('bar.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'failing'
               end
@@ -82,7 +82,7 @@ module Cucumber
       context 'when there are no failing scenarios' do
         it 'prints nothing' do
           gherkin = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'passing'
               end
@@ -101,7 +101,7 @@ module Cucumber
       context 'with a flaky scenario' do
         it 'prints nothing' do
           gherkin = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'flaky'
               end
@@ -119,7 +119,7 @@ module Cucumber
 
         it 'does not include the same failing scenario more than once' do
           gherkin = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'failing'
               end

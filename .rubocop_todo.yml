@@ -22,12 +22,6 @@ Lint/RescueException:
     - 'lib/cucumber/glue/invoke_in_world.rb'
     - 'lib/cucumber/glue/proto_world.rb'
 
-# Offense count: 2
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Lint/UselessMethodDefinition:
-  Exclude:
-    - 'lib/cucumber/glue/proto_world.rb'
-
 # Offense count: 63
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes.
 Metrics/AbcSize:
@@ -77,24 +71,10 @@ RSpec/AnyInstance:
   Exclude:
     - 'spec/cucumber/cli/main_spec.rb'
 
-# Offense count: 2
-# This cop supports unsafe autocorrection (--autocorrect-all).
-RSpec/EmptyExampleGroup:
-  Exclude:
-    - 'spec/cucumber/filters/activate_steps_spec.rb'
-    - 'spec/cucumber/running_test_case_spec.rb'
-
 # Offense count: 69
 # Configuration parameters: CountAsOne.
 RSpec/ExampleLength:
   Max: 58
-
-# Offense count: 2
-# This cop supports safe autocorrection (--autocorrect).
-RSpec/ExpectActual:
-  Exclude:
-    - 'spec/cucumber/cli/configuration_spec.rb'
-    - 'spec/cucumber/step_match_spec.rb'
 
 # Offense count: 7
 RSpec/ExpectOutput:
@@ -107,13 +87,6 @@ RSpec/InstanceVariable:
   Exclude:
     - 'spec/support/shared_context/http_server.rb'
 
-# Offense count: 14
-RSpec/MissingExampleGroupArgument:
-  Exclude:
-    - 'spec/cucumber/filters/activate_steps_spec.rb'
-    - 'spec/cucumber/formatter/fail_fast_spec.rb'
-    - 'spec/cucumber/formatter/rerun_spec.rb'
-
 # Offense count: 52
 RSpec/MultipleExpectations:
   Max: 3
@@ -123,27 +96,10 @@ RSpec/MultipleExpectations:
 RSpec/MultipleMemoizedHelpers:
   Max: 10
 
-# Offense count: 14
-# Configuration parameters: EnforcedStyle, IgnoreSharedExamples.
-# SupportedStyles: always, named_only
-RSpec/NamedSubject:
-  Exclude:
-    - 'spec/cucumber/rake/task_spec.rb'
-
 # Offense count: 6
 # Configuration parameters: AllowedGroups.
 RSpec/NestedGroups:
   Max: 5
-
-# Offense count: 21
-# Configuration parameters: AllowedPatterns.
-# AllowedPatterns: ^expect_, ^assert_
-RSpec/NoExpectationExample:
-  Exclude:
-    - 'spec/cucumber/filters/activate_steps_spec.rb'
-    - 'spec/cucumber/formatter/fail_fast_spec.rb'
-    - 'spec/cucumber/formatter/rerun_spec.rb'
-    - 'spec/cucumber/running_test_case_spec.rb'
 
 # Offense count: 8
 RSpec/RepeatedExample:

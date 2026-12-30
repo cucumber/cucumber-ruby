@@ -33,6 +33,12 @@ Layout/TrailingWhitespace:
     - spec/cucumber/formatter/pretty_spec.rb
     - spec/cucumber/formatter/progress_spec.rb
 
+# Reviewed: These `super`-only methods are yardoc stubs. The real implementations are generated with `define_method`,
+# which yard can't document, so the stubs carry the public API documentation
+Lint/UselessMethodDefinition:
+  Exclude:
+    - lib/cucumber/glue/proto_world.rb
+
 # This file has a couple of very long complex methods which are hard to break down further meaningfully
 #   -> They also will only ever run one single branch (Due to the fact messages only are ever of one type at a time)
 Metrics/CyclomaticComplexity:

@@ -319,7 +319,8 @@ RSpec.describe Cucumber::Cli::Configuration do
 
     it 'shows full backtrace when --backtrace is present' do
       Cucumber::Cli::Main.new(['--backtrace'])
-      expect('x').to eq('y')
+      actual = 'x'
+      expect(actual).to eq('y')
     rescue RSpec::Expectations::ExpectationNotMetError => e
       expect(e.backtrace[0]).not_to eq "#{__FILE__}:#{__LINE__ - 2}"
     end

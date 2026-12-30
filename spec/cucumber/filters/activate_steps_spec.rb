@@ -18,7 +18,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
   context 'with a scenario containing a single step' do
     let(:doc) do
       gherkin do
-        feature do
+        feature 'feature name' do
           scenario do
             step 'a passing step'
           end
@@ -54,7 +54,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
   context 'with a scenario outline' do
     let(:doc) do
       gherkin do
-        feature do
+        feature 'feature name' do
           scenario_outline do
             step 'a <status> step'
 
@@ -81,7 +81,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
 
     let(:doc) do
       gherkin do
-        feature do
+        feature 'feature name' do
           scenario do
             step 'an undefined step'
           end
@@ -109,7 +109,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
 
     let(:doc) do
       gherkin do
-        feature do
+        feature 'feature name' do
           scenario do
             step 'a passing step'
           end
@@ -148,7 +148,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
 
     let(:doc) do
       gherkin do
-        feature do
+        feature 'feature name' do
           scenario do
             step 'an undefined step'
           end
