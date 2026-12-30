@@ -12,6 +12,10 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 ### Changed
 - Updated `cucumber-html-formatter` to v25
 
+### Fixed
+- The rerun formatter now lists scenarios that failed in an around hook, instead of producing an empty rerun file
+([#1869](https://github.com/cucumber/cucumber-ruby/issues/1869) [rafixbo](https://github.com/rafixbo))
+
 ## [12.0.1] - 2026-10-27
 ### Added
 - Moved the version definition to `lib/cucumber/version.rb` and updated the gemspec to use `Cucumber::VERSION`
