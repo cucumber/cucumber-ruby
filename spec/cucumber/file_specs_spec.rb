@@ -9,7 +9,6 @@ module Cucumber
     let(:files) { file_specs.files }
 
     it 'parses locations from multiple files' do
-      expect(locations.length).to eq 6
       expect(locations).to eq [
         Cucumber::Core::Test::Location.new('features/foo.feature', 1),
         Cucumber::Core::Test::Location.new('features/foo.feature', 2),
@@ -21,7 +20,6 @@ module Cucumber
     end
 
     it 'parses file names from multiple file specs' do
-      expect(files.length).to eq 2
       expect(files).to eq [
         'features/foo.feature',
         'features/bar.feature'
@@ -32,7 +30,6 @@ module Cucumber
       let(:file_specs) { described_class.new(['features/foo.feature:4', 'features/foo.feature:34']) }
 
       it 'parses unique file names' do
-        expect(files.length).to eq 1
         expect(files).to eq ['features/foo.feature']
       end
     end
@@ -45,6 +42,22 @@ module Cucumber
           Cucumber::Core::Test::Location.new('features/foo.feature'),
           Cucumber::Core::Test::Location.new('features/bar.feature', 34)
         ]
+      end
+    end
+
+    context 'when the spec ends in a colon with no line number' do
+      let(:file_specs) { described_class.new(['features/foo.feature:']) }
+
+      it 'treats the whole spec as the file name' do
+        expect(files).to eq ['features/foo.feature:']
+      end
+    end
+
+    context 'when the file name itself contains a colon' do
+      let(:file_specs) { described_class.new(['C:/features/foo.feature:7']) }
+
+      it 'only treats the trailing numbers as lines' do
+        expect(locations).to eq [Cucumber::Core::Test::Location.new('C:/features/foo.feature', 7)]
       end
     end
 
