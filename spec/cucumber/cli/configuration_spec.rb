@@ -41,8 +41,7 @@ RSpec.describe Cucumber::Cli::Configuration do
       given_cucumber_yml_defined_as('bongo' => '--require from/yml')
       config.parse!(%w[--format progress --profile bongo])
 
-      expect(config.options[:formats]).to eq [['progress', {}, out]]
-      expect(config.options[:require]).to eq ['from/yml']
+      expect(config.options).to include(formats: [['progress', {}, out]], require: ['from/yml'])
     end
 
     it 'expands args from the default profile when no flags are provided' do
@@ -327,15 +326,13 @@ RSpec.describe Cucumber::Cli::Configuration do
   it 'accepts multiple --name options' do
     config.parse!(['--name', 'User logs in', '--name', 'User signs up'])
 
-    expect(config.options[:name_regexps]).to include(/User logs in/)
-    expect(config.options[:name_regexps]).to include(/User signs up/)
+    expect(config.options[:name_regexps]).to include(/User logs in/, /User signs up/)
   end
 
   it 'accepts multiple -n options' do
     config.parse!(['-n', 'User logs in', '-n', 'User signs up'])
 
-    expect(config.options[:name_regexps]).to include(/User logs in/)
-    expect(config.options[:name_regexps]).to include(/User signs up/)
+    expect(config.options[:name_regexps]).to include(/User logs in/, /User signs up/)
   end
 
   it 'allows specifying environment variables on the command line' do

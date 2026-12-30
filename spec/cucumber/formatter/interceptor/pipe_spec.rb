@@ -25,8 +25,7 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
       it 'wraps $stderr' do
         wrapped = described_class.wrap(:stderr)
 
-        expect($stderr).to be_instance_of described_class
-        expect($stderr).to be wrapped
+        expect($stderr).to be_instance_of(described_class).and be(wrapped)
       end
     end
 
@@ -34,8 +33,7 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
       it 'wraps $stdout' do
         wrapped = described_class.wrap(:stdout)
 
-        expect($stdout).to be_instance_of described_class
-        expect($stdout).to be wrapped
+        expect($stdout).to be_instance_of(described_class).and be(wrapped)
       end
     end
   end
@@ -59,14 +57,16 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
       expect($stdout).not_to be interceptor
     end
 
-    it 'noops if $stdout or $stderr has been overwritten' do
+    it 'noops if $stdout has been overwritten' do
       $stdout = StringIO.new
-      pipe = described_class.unwrap! :stdout
-      expect(pipe).to eq($stdout)
 
+      expect(described_class.unwrap!(:stdout)).to eq($stdout)
+    end
+
+    it 'noops if $stderr has been overwritten' do
       $stderr = StringIO.new
-      pipe = described_class.unwrap! :stderr
-      expect(pipe).to eq($stderr)
+
+      expect(described_class.unwrap!(:stderr)).to eq($stderr)
     end
 
     it 'disables the pipe bypass' do

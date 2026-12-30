@@ -94,11 +94,11 @@ RSpec/InstanceVariable:
   Exclude:
     - 'spec/support/shared_context/http_server.rb'
 
-# Offense count: 50
+# Offense count: 35
 RSpec/MultipleExpectations:
   Max: 2
 
-# Offense count: 37
+# Offense count: 16
 # Configuration parameters: AllowSubject.
 RSpec/MultipleMemoizedHelpers:
   Max: 7

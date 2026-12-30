@@ -18,7 +18,8 @@ RSpec.describe Cucumber::Filters::Retry do
   let(:test_case) { Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:9', parent_locations: nil, tags: [], language: double) }
   let(:receiver) { double('receiver').as_null_object }
   let(:filter) { described_class.new(configuration, receiver) }
-  let(:fail_result) { Cucumber::Core::Test::Result::Failed.new(0, StandardError.new) }
+
+  def fail_result = Cucumber::Core::Test::Result::Failed.new(0, StandardError.new)
 
   it { is_expected.to respond_to(:test_case) }
   it { is_expected.to respond_to(:with_receiver) }
@@ -78,9 +79,9 @@ RSpec.describe Cucumber::Filters::Retry do
   end
 
   context 'with slighty flaky test cases' do
-    let(:results) { [fail_result, Cucumber::Core::Test::Result::Passed.new(0)] }
-
     it 'describes the test case twice' do
+      results = [fail_result, Cucumber::Core::Test::Result::Passed.new(0)]
+
       expect(receiver).to receive(:test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, results.shift)
       }.twice
@@ -90,9 +91,9 @@ RSpec.describe Cucumber::Filters::Retry do
   end
 
   context 'with really flaky test cases' do
-    let(:results) { [fail_result, fail_result, Cucumber::Core::Test::Result::Passed.new(0)] }
-
     it 'describes the test case 3 times' do
+      results = [fail_result, fail_result, Cucumber::Core::Test::Result::Passed.new(0)]
+
       expect(receiver).to receive(:test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, results.shift)
       }.exactly(3).times

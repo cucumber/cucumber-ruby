@@ -443,66 +443,86 @@ module Cucumber
             ))
           end
 
-          it 'raises on missing rows' do
-            t = described_class.from(%(
-              | a | b |
-            ))
-            expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
-            expect { initial_table.dup.diff!(t, missing_row: false) }.not_to raise_error
+          context 'with missing rows' do
+            let(:t) do
+              described_class.from(%(
+                | a | b |
+              ))
+            end
+
+            it('raises by default') { expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different) }
+            it('does not raise when missing_row is false') { expect { initial_table.dup.diff!(t, missing_row: false) }.not_to raise_error }
           end
 
-          it 'does not raise on surplus rows when surplus is at the end' do
-            t = described_class.from(%(
-              | a | b |
-              | c | d |
-              | e | f |
-            ))
-            expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
-            expect { initial_table.dup.diff!(t, surplus_row: false) }.not_to raise_error
+          context 'with surplus rows at the end' do
+            let(:t) do
+              described_class.from(%(
+                | a | b |
+                | c | d |
+                | e | f |
+              ))
+            end
+
+            it('raises by default') { expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different) }
+            it('does not raise when surplus_row is false') { expect { initial_table.dup.diff!(t, surplus_row: false) }.not_to raise_error }
           end
 
-          it 'does not raise on surplus rows when surplus is interleaved' do
-            t1 = described_class.from(%(
-              | row_1 | row_2 |
-              | four  | 4     |
-            ))
-            t2 = described_class.from(%(
-              | row_1 | row_2 |
-              | one   | 1     |
-              | two   | 2     |
-              | three | 3     |
-              | four  | 4     |
-              | five  | 5     |
-            ))
-            expect { t1.dup.diff!(t2) }.to raise_error(DataTable::Different)
-            expect { t1.dup.diff!(t2, surplus_row: false) }.not_to raise_error
+          context 'with surplus rows interleaved' do
+            let(:short_table) do
+              described_class.from(%(
+                | row_1 | row_2 |
+                | four  | 4     |
+              ))
+            end
+            let(:surplus_table) do
+              described_class.from(%(
+                | row_1 | row_2 |
+                | one   | 1     |
+                | two   | 2     |
+                | three | 3     |
+                | four  | 4     |
+                | five  | 5     |
+              ))
+            end
+
+            it('raises by default') { expect { short_table.dup.diff!(surplus_table) }.to raise_error(DataTable::Different) }
+            it('does not raise when surplus_row is false') { expect { short_table.dup.diff!(surplus_table, surplus_row: false) }.not_to raise_error }
           end
 
-          it 'raises on missing columns' do
-            t = described_class.from(%(
-              | a |
-              | c |
-            ))
-            expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
-            expect { initial_table.dup.diff!(t, missing_col: false) }.not_to raise_error
+          context 'with missing columns' do
+            let(:t) do
+              described_class.from(%(
+                | a |
+                | c |
+              ))
+            end
+
+            it('raises by default') { expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different) }
+            it('does not raise when missing_col is false') { expect { initial_table.dup.diff!(t, missing_col: false) }.not_to raise_error }
           end
 
-          it 'does not raise on surplus columns' do
-            t = described_class.from(%(
-              | a | b | x |
-              | c | d | y |
-            ))
-            expect { initial_table.dup.diff!(t) }.not_to raise_error
-            expect { initial_table.dup.diff!(t, surplus_col: true) }.to raise_error(DataTable::Different)
+          context 'with surplus columns' do
+            let(:t) do
+              described_class.from(%(
+                | a | b | x |
+                | c | d | y |
+              ))
+            end
+
+            it('does not raise by default') { expect { initial_table.dup.diff!(t) }.not_to raise_error }
+            it('raises when surplus_col is true') { expect { initial_table.dup.diff!(t, surplus_col: true) }.to raise_error(DataTable::Different) }
           end
 
-          it 'does not raise on misplaced columns' do
-            t = described_class.from(%(
-              | b | a |
-              | d | c |
-            ))
-            expect { initial_table.dup.diff!(t) }.not_to raise_error
-            expect { initial_table.dup.diff!(t, misplaced_col: true) }.to raise_error(DataTable::Different)
+          context 'with misplaced columns' do
+            let(:t) do
+              described_class.from(%(
+                | b | a |
+                | d | c |
+              ))
+            end
+
+            it('does not raise by default') { expect { initial_table.dup.diff!(t) }.not_to raise_error }
+            it('raises when misplaced_col is true') { expect { initial_table.dup.diff!(t, misplaced_col: true) }.to raise_error(DataTable::Different) }
           end
         end
 

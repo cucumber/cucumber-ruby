@@ -8,15 +8,14 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
   include Cucumber::Core::Gherkin::Writer
   include Cucumber::Core
 
-  let(:step_match) { double(activate: activated_test_step) }
-  let(:activated_test_step) { double }
+  let(:step_match) { double(activate: double) }
   let(:receiver) { double.as_null_object }
   let(:filter) { described_class.new(step_match_search, configuration) }
   let(:step_match_search) { proc { [step_match] } }
   let(:configuration) { double(dry_run?: false, notify: nil) }
 
   context 'with a scenario containing a single step' do
-    let(:doc) do
+    def doc
       gherkin do
         feature 'feature name' do
           scenario do
@@ -52,7 +51,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
   end
 
   context 'with a scenario outline' do
-    let(:doc) do
+    def doc
       gherkin do
         feature 'feature name' do
           scenario_outline do
@@ -79,7 +78,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
   context 'with an undefined step' do
     let(:step_match_search) { proc { [] } }
 
-    let(:doc) do
+    def doc
       gherkin do
         feature 'feature name' do
           scenario do
@@ -107,7 +106,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
   context 'when using dry run' do
     let(:configuration) { double(dry_run?: true, notify: nil) }
 
-    let(:doc) do
+    def doc
       gherkin do
         feature 'feature name' do
           scenario do
@@ -146,7 +145,7 @@ RSpec.describe Cucumber::Filters::ActivateSteps do
     let(:step_match_search) { proc { [] } }
     let(:configuration) { double(dry_run?: true, notify: nil) }
 
-    let(:doc) do
+    def doc
       gherkin do
         feature 'feature name' do
           scenario do
