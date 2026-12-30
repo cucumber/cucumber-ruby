@@ -22,10 +22,7 @@ module Cucumber
           return unless instance_exec_pos
 
           replacement_line = instance_exec_pos + INSTANCE_EXEC_OFFSET
-          if pseudo_method
-            pattern = RUBY_VERSION >= '3.4' ? /'.*'/ : /`.*'/
-            backtrace[replacement_line].gsub!(pattern, "`#{pseudo_method}'")
-          end
+          backtrace[replacement_line].gsub!(/(?<=in )[`'][^`']*'/, "`#{pseudo_method}'") if pseudo_method
 
           depth = backtrace.count { |line| line == instance_exec_invocation_line }
           end_pos = depth > 1 ? instance_exec_pos : -1
