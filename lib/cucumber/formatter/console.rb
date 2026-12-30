@@ -203,6 +203,7 @@ module Cucumber
 
         message = <<~MESSAGE
           The parameter #{type_name} is not defined. You can define a new one with:
+
           ParameterType(
             name:        '#{type_name}',
             regexp:      /some regexp here/,
