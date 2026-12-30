@@ -37,9 +37,7 @@ module Cucumber
               world.instance_exec do
                 ari = block.arity
                 ari = ari.negative? ? "#{ari.abs - 1}+" : ari
-                s1 = ari == 1 ? '' : 's'
-                s2 = args.length == 1 ? '' : 's'
-                raise ArityMismatchError, "Your block takes #{ari} argument#{s1}, but the Regexp matched #{args.length} argument#{s2}."
+                raise ArityMismatchError, "Your block takes #{ari} argument(s), but the Regexp matched #{args.length} argument(s)."
               end
             else
               world.instance_exec(*args, &block)

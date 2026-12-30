@@ -6,6 +6,18 @@ require 'cucumber/glue/invoke_in_world'
 module Cucumber
   module Glue
     RSpec.describe InvokeInWorld do
+      describe '.cucumber_instance_exec_in' do
+        it 'raises an ArityMismatchError describing the expected and matched argument counts' do
+          expect { described_class.cucumber_instance_exec_in(Object.new, true, nil, 'a') { |_one, _two| nil } }
+            .to raise_error(ArityMismatchError, 'Your block takes 2 argument(s), but the Regexp matched 1 argument(s).')
+        end
+
+        it 'shows a trailing plus when the block takes optional arguments' do
+          expect { described_class.cucumber_instance_exec_in(Object.new, true, nil) { |_one, *_rest| nil } }
+            .to raise_error(ArityMismatchError, 'Your block takes 1+ argument(s), but the Regexp matched 0 argument(s).')
+        end
+      end
+
       describe '.replace_instance_exec_invocation_line!' do
         let(:invocation_line) { 'invoke_in_world.rb:10:in instance_exec' }
 
