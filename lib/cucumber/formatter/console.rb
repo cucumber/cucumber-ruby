@@ -63,22 +63,30 @@ module Cucumber
 
       def print_element_messages(element_messages, status, kind)
         if element_messages.any?
-          @io.puts("#{format_string("(::) #{status} #{kind} (::)", status)}\n")
+          @io.puts(format_string("(::) #{status} #{kind} (::)", status))
+          @io.puts
           @io.flush
         end
 
         element_messages.each do |message|
-          @io.puts("#{format_string(message, status)}\n")
+          @io.puts(format_string(message, status))
+          @io.puts
           @io.flush
         end
       end
 
       def print_statistics(duration, config, counts, issues)
-        @io.puts("#{issues}\n") if issues.any?
+        if issues.any?
+          @io.puts issues.to_s
+          @io.puts
+        end
 
         @io.puts(counts.to_s)
         @io.puts(format_duration(duration).to_s) if duration && config.duration?
-        @io.puts("\nRandomized with seed #{config.seed}") if config.randomize?
+        if config.randomize?
+          @io.puts
+          @io.puts "Randomized with seed #{config.seed}"
+        end
 
         @io.flush
       end
@@ -134,7 +142,8 @@ module Cucumber
 
         text = "\nYou can implement step definitions for undefined steps with these snippets:\n\n"
         text += snippets.join("\n\n")
-        @io.puts("#{format_string(text, :undefined)}\n")
+        @io.puts format_string(text, :undefined)
+        @io.puts
         @io.flush
       end
 
