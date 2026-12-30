@@ -185,9 +185,7 @@ RSpec.describe Cucumber::Cli::Configuration do
   it 'sets snippets and source and duration to false with --quiet option' do
     config.parse!(%w[--quiet])
 
-    expect(config.options[:snippets]).to be false
-    expect(config.options[:source]).to be false
-    expect(config.options[:duration]).to be false
+    expect(config.options).to include(snippets: false, source: false, duration: false)
   end
 
   it 'sets duration to false with --no-duration' do

@@ -183,14 +183,9 @@ module Cucumber
       describe '#parameter_type_envelope' do
         subject(:envelope) { registry.send(:parameter_type_envelope, parameter_type) }
 
-        let(:parameter_type) { CucumberExpressions::ParameterType.new(name, regexp, type, transformer, use_for_snippets, prefer_for_regexp_match) }
+        let(:parameter_type) { CucumberExpressions::ParameterType.new('person', /"[^"]+"/, String, transformer, false, true) }
         let(:id) { '279e0f28-c91b-4de2-89c0-e7fbc2a15406' }
-        let(:name) { 'person' }
-        let(:regexp) { /"[^"]+"/ }
-        let(:type) { String }
         let(:transformer) { ->(s) { s } }
-        let(:use_for_snippets) { false }
-        let(:prefer_for_regexp_match) { true }
 
         before do
           allow(configuration.id_generator).to receive(:new_id).and_return(id)
@@ -198,8 +193,7 @@ module Cucumber
 
         it 'produces an envelope with the expected contents' do
           expect(envelope).to be_a Cucumber::Messages::Envelope
-          expect(envelope.parameter_type).to be_a Cucumber::Messages::ParameterType
-          expect(envelope.parameter_type).to have_attributes(
+          expect(envelope.parameter_type).to be_a(Cucumber::Messages::ParameterType).and have_attributes(
             id: '279e0f28-c91b-4de2-89c0-e7fbc2a15406',
             name: 'person',
             regular_expressions: [%("[^"]+")],

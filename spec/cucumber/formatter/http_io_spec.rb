@@ -33,9 +33,7 @@ module Cucumber
         end
 
         it 'uses CurlOptionParser to pass correct options to IOHTTPBuffer' do
-          expect(io.uri).to eq(URI("#{server_url}/s3"))
-          expect(io.method).to eq('GET')
-          expect(io.headers).to eq('Content-Type' => 'text/json')
+          expect(io).to have_attributes(uri: URI("#{server_url}/s3"), method: 'GET', headers: { 'Content-Type' => 'text/json' })
         end
       end
     end

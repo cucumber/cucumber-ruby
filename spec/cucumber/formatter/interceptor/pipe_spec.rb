@@ -92,7 +92,6 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
 
       pi.write(buffer)
 
-      expect(pi.buffer_string).not_to be_empty
       expect(pi.buffer_string).to eq(buffer)
     end
   end
