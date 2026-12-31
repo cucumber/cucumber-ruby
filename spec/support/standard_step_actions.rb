@@ -5,12 +5,9 @@ class StandardStepActions < Cucumber::Core::Filter.new
   def test_case(test_case)
     test_steps = test_case.test_steps.map do |step|
       case step.text
-      when /fail/
-        step.with_action { raise Failure }
-      when /pass/
-        step.with_action {}
-      else
-        step
+      when /fail/ then step.with_action { raise Failure }
+      when /pass/ then step.with_action {}
+      else step
       end
     end
 

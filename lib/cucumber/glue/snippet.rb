@@ -200,6 +200,7 @@ module Cucumber
 
         class None
           def append_block_parameter_to(array); end
+
           def comment
             'pending # Write code here that turns the phrase above into concrete actions'
           end

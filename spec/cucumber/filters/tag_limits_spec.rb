@@ -47,7 +47,7 @@ RSpec.describe Cucumber::Filters::TagLimits do
       filter.done
     end
 
-    context 'the verifier verifies successfully' do
+    context 'when the verifier verifies successfully' do
       before do
         allow(verifier).to receive(:verify!).with(test_case_index)
       end

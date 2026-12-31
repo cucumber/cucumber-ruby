@@ -12,22 +12,14 @@ RSpec.describe Cucumber::Cli::Options do
     allow(File).to receive(:read).with('cucumber.yml') { cucumber_yml }
   end
 
-  before(:each) do
+  before do
     allow(File).to receive(:exist?).and_return(false) # Meaning, no cucumber.yml exists
     allow(Kernel).to receive(:exit)
   end
 
-  def output_stream
-    @output_stream ||= StringIO.new
-  end
-
-  def error_stream
-    @error_stream ||= StringIO.new
-  end
-
-  def options
-    @options ||= described_class.new(output_stream, error_stream)
-  end
+  let(:output_stream) { StringIO.new }
+  let(:error_stream) { StringIO.new }
+  let(:options) { described_class.new(output_stream, error_stream) }
 
   def prepare_args(args)
     args.is_a?(Array) ? args : args.split(' ')
@@ -67,7 +59,7 @@ RSpec.describe Cucumber::Cli::Options do
       it 'lists all known languages' do
         after_parsing '--i18n-languages' do
           ::Gherkin::DIALECTS.keys.map do |key|
-            expect(@output_stream.string).to include(key.to_s)
+            expect(output_stream.string).to include(key.to_s)
           end
         end
       end
@@ -86,14 +78,14 @@ RSpec.describe Cucumber::Cli::Options do
 
       it 'says the language was invalid' do
         after_parsing '--i18n-keywords foo' do
-          expect(@output_stream.string).to include("Invalid language 'foo'. Available languages are:")
+          expect(output_stream.string).to include("Invalid language 'foo'. Available languages are:")
         end
       end
 
       it 'displays the language table' do
         after_parsing '--i18n-keywords foo' do
           ::Gherkin::DIALECTS.keys.map do |key|
-            expect(@output_stream.string).to include(key.to_s)
+            expect(output_stream.string).to include(key.to_s)
           end
         end
       end
@@ -424,7 +416,7 @@ RSpec.describe Cucumber::Cli::Options do
     end
 
     context 'with --version' do
-      it "displays the cucumber version" do
+      it 'displays the cucumber version' do
         after_parsing('--version') do
           expect(output_stream.string).to match(/#{Cucumber::VERSION}/)
         end
@@ -494,14 +486,14 @@ RSpec.describe Cucumber::Cli::Options do
     context 'with --publish' do
       it 'adds message formatter with output to default reports publishing url' do
         after_parsing('--publish') do
-          expect(@options[:formats]).to include(['message', {}, Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL])
+          expect(options[:formats]).to include(['message', {}, Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL])
         end
       end
 
       it 'adds message formatter with output to default reports publishing url when CUCUMBER_PUBLISH_ENABLED=true' do
         with_env('CUCUMBER_PUBLISH_ENABLED', 'true') do
           after_parsing('') do
-            expect(@options[:formats]).to include(['message', {}, Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL])
+            expect(options[:formats]).to include(['message', {}, Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL])
           end
         end
       end
@@ -509,7 +501,7 @@ RSpec.describe Cucumber::Cli::Options do
       it 'enables publishing when CUCUMBER_PUBLISH_ENABLED=true' do
         with_env('CUCUMBER_PUBLISH_ENABLED', 'true') do
           after_parsing('') do
-            expect(@options[:publish_enabled]).to be true
+            expect(options[:publish_enabled]).to be true
           end
         end
       end
@@ -517,7 +509,7 @@ RSpec.describe Cucumber::Cli::Options do
       it 'does not enable publishing when CUCUMBER_PUBLISH_ENABLED=false' do
         with_env('CUCUMBER_PUBLISH_ENABLED', 'false') do
           after_parsing('') do
-            expect(@options[:publish_enabled]).to be nil
+            expect(options[:publish_enabled]).to be_nil
           end
         end
       end
@@ -525,7 +517,7 @@ RSpec.describe Cucumber::Cli::Options do
       it 'adds authentication header with CUCUMBER_PUBLISH_TOKEN environment variable value if set' do
         with_env('CUCUMBER_PUBLISH_TOKEN', 'abcd1234') do
           after_parsing('--publish') do
-            expect(@options[:formats]).to include(['message', {}, %(#{Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL} -H "Authorization: Bearer abcd1234")])
+            expect(options[:formats]).to include(['message', {}, %(#{Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL} -H "Authorization: Bearer abcd1234")])
           end
         end
       end
@@ -533,7 +525,7 @@ RSpec.describe Cucumber::Cli::Options do
       it 'enables publishing if CUCUMBER_PUBLISH_TOKEN environment variable is set' do
         with_env('CUCUMBER_PUBLISH_TOKEN', 'abcd1234') do
           after_parsing('--publish') do
-            expect(@options[:publish_enabled]).to be true
+            expect(options[:publish_enabled]).to be true
           end
         end
       end
@@ -541,7 +533,7 @@ RSpec.describe Cucumber::Cli::Options do
       it 'adds authentication header with CUCUMBER_PUBLISH_TOKEN environment variable value if set and no --publish' do
         with_env('CUCUMBER_PUBLISH_TOKEN', 'abcd1234') do
           after_parsing('') do
-            expect(@options[:formats]).to include(['message', {}, %(#{Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL} -H "Authorization: Bearer abcd1234")])
+            expect(options[:formats]).to include(['message', {}, %(#{Cucumber::Cli::Options::CUCUMBER_PUBLISH_URL} -H "Authorization: Bearer abcd1234")])
           end
         end
       end
@@ -550,14 +542,14 @@ RSpec.describe Cucumber::Cli::Options do
     context 'with --publish-quiet' do
       it 'silences publish banner' do
         after_parsing('--publish-quiet') do
-          expect(@options[:publish_quiet]).to be true
+          expect(options[:publish_quiet]).to be true
         end
       end
 
       it 'enables publishing when CUCUMBER_PUBLISH_QUIET=true' do
         with_env('CUCUMBER_PUBLISH_QUIET', 'true') do
           after_parsing('') do
-            expect(@options[:publish_quiet]).to be true
+            expect(options[:publish_quiet]).to be true
           end
         end
       end

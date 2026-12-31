@@ -19,9 +19,9 @@ module Cucumber
       before { described_class.new(configuration) }
 
       context 'with a failing scenario' do
-        before(:each) do
+        before do
           @gherkin = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'failing'
               end
@@ -33,7 +33,7 @@ module Cucumber
           end
         end
 
-        after(:each) do
+        after do
           Cucumber.wants_to_quit = false
         end
 
@@ -45,9 +45,9 @@ module Cucumber
       end
 
       context 'with a passing scenario' do
-        before(:each) do
+        before do
           @gherkin = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'passing'
               end
@@ -62,9 +62,9 @@ module Cucumber
       end
 
       context 'with an undefined scenario' do
-        before(:each) do
+        before do
           @gherkin = gherkin('foo.feature') do
-            feature do
+            feature 'feature name' do
               scenario do
                 step 'undefined'
               end

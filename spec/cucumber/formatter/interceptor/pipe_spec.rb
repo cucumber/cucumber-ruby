@@ -6,47 +6,44 @@ require 'cucumber/formatter/interceptor'
 RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
   let(:pipe) { instance_spy(IO) }
 
+  around do |example|
+    original_stdout = $stdout
+    original_stderr = $stderr
+
+    example.run
+  ensure
+    $stdout = original_stdout
+    $stderr = original_stderr
+  end
+
   describe '#wrap!' do
     it 'raises an ArgumentError if its not passed :stderr/:stdout' do
       expect { described_class.wrap(:nonsense) }.to raise_error(ArgumentError)
     end
 
     context 'when passed :stderr' do
-      before { @stderr = $stderr }
-      after { $stderr = @stderr }
-
       it 'wraps $stderr' do
         wrapped = described_class.wrap(:stderr)
 
-        expect($stderr).to be_instance_of described_class
-        expect($stderr).to be wrapped
+        expect($stderr).to be_instance_of(described_class).and be(wrapped)
       end
     end
 
     context 'when passed :stdout' do
-      before { @stdout = $stdout }
-      after { $stdout = @stdout }
-
       it 'wraps $stdout' do
         wrapped = described_class.wrap(:stdout)
 
-        expect($stdout).to be_instance_of described_class
-        expect($stdout).to be wrapped
+        expect($stdout).to be_instance_of(described_class).and be(wrapped)
       end
     end
   end
 
   describe '#unwrap!' do
-    before :each do
-      @stdout = $stdout
-      $stdout = pipe
-      @wrapped = described_class.wrap(:stdout)
-      @stderr = $stderr
-    end
+    let(:wrapped) { described_class.wrap(:stdout) }
 
-    after :each do
-      $stdout = @stdout
-      $stderr = @stderr
+    before do
+      $stdout = pipe
+      wrapped
     end
 
     it "raises an ArgumentError if it wasn't passed :stderr/:stdout" do
@@ -60,22 +57,24 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
       expect($stdout).not_to be interceptor
     end
 
-    it 'noops if $stdout or $stderr has been overwritten' do
+    it 'noops if $stdout has been overwritten' do
       $stdout = StringIO.new
-      pipe = described_class.unwrap! :stdout
-      expect(pipe).to eq($stdout)
 
+      expect(described_class.unwrap!(:stdout)).to eq($stdout)
+    end
+
+    it 'noops if $stderr has been overwritten' do
       $stderr = StringIO.new
-      pipe = described_class.unwrap! :stderr
-      expect(pipe).to eq($stderr)
+
+      expect(described_class.unwrap!(:stderr)).to eq($stderr)
     end
 
     it 'disables the pipe bypass' do
       buffer = '(::)'
       described_class.unwrap!(:stdout)
-      @wrapped.write(buffer)
+      wrapped.write(buffer)
 
-      expect(@wrapped.buffer_string).not_to end_with(buffer)
+      expect(wrapped.buffer_string).not_to end_with(buffer)
     end
   end
 
@@ -84,7 +83,7 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
     let(:pi) { described_class.new(pipe) }
 
     it 'writes arguments to the original pipe' do
-      expect(pipe).to receive(:write).with(buffer) { buffer.size }
+      allow(pipe).to receive(:write).with(buffer) { buffer.size }
       expect(pi.write(buffer)).to eq(buffer.length)
     end
 
@@ -93,43 +92,28 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
 
       pi.write(buffer)
 
-      expect(pi.buffer_string).not_to be_empty
       expect(pi.buffer_string).to eq(buffer)
     end
   end
 
   describe '#method_missing' do
-    before :each do
-      @stdout = $stdout
+    before do
       $stdout = pipe
-      @wrapped = described_class.wrap(:stdout)
-      @stderr = $stderr
-    end
-
-    after :each do
-      $stdout = @stdout
-      $stderr = @stderr
+      described_class.wrap(:stdout)
     end
 
     let(:pi) { described_class.new(pipe) }
 
     it 'passes #tty? to the original pipe' do
-      expect(pipe).to receive(:tty?).and_return(true)
+      allow(pipe).to receive(:tty?).and_return(true)
       expect(pi.tty?).to be true
     end
   end
 
   describe '#respond_to' do
-    before :each do
-      @stdout = $stdout
+    before do
       $stdout = pipe
-      @wrapped = described_class.wrap(:stdout)
-      @stderr = $stderr
-    end
-
-    after :each do
-      $stdout = @stdout
-      $stderr = @stderr
+      described_class.wrap(:stdout)
     end
 
     let(:pi) { described_class.wrap(:stderr) }
@@ -144,7 +128,7 @@ RSpec.describe Cucumber::Formatter::Interceptor::Pipe do
       allow($stderr).to receive(:puts)
       described_class.wrap(:stderr)
 
-      expect { $stderr.puts('Oh, hi here !') }.not_to raise_error
+      expect { warn('Oh, hi here !') }.not_to raise_error
     end
 
     it 'does not shadow errors when method do not exist on the stream' do

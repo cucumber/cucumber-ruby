@@ -18,9 +18,8 @@ RSpec.describe Cucumber::Filters::Retry do
   let(:test_case) { Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:9', parent_locations: nil, tags: [], language: double) }
   let(:receiver) { double('receiver').as_null_object }
   let(:filter) { described_class.new(configuration, receiver) }
-  let(:fail) { Cucumber::Events::AfterTestCase.new(test_case, double('result', failed?: true, ok?: false)) }
-  let(:pass) { Cucumber::Events::AfterTestCase.new(test_case, double('result', failed?: false, ok?: true)) }
-  let(:fail_result) { Cucumber::Core::Test::Result::Failed.new(0, StandardError.new) }
+
+  def fail_result = Cucumber::Core::Test::Result::Failed.new(0, StandardError.new)
 
   it { is_expected.to respond_to(:test_case) }
   it { is_expected.to respond_to(:with_receiver) }
@@ -80,9 +79,9 @@ RSpec.describe Cucumber::Filters::Retry do
   end
 
   context 'with slighty flaky test cases' do
-    let(:results) { [fail_result, Cucumber::Core::Test::Result::Passed.new(0)] }
-
     it 'describes the test case twice' do
+      results = [fail_result, Cucumber::Core::Test::Result::Passed.new(0)]
+
       expect(receiver).to receive(:test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, results.shift)
       }.twice
@@ -92,9 +91,9 @@ RSpec.describe Cucumber::Filters::Retry do
   end
 
   context 'with really flaky test cases' do
-    let(:results) { [fail_result, fail_result, Cucumber::Core::Test::Result::Passed.new(0)] }
-
     it 'describes the test case 3 times' do
+      results = [fail_result, fail_result, Cucumber::Core::Test::Result::Passed.new(0)]
+
       expect(receiver).to receive(:test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, results.shift)
       }.exactly(3).times
@@ -105,24 +104,25 @@ RSpec.describe Cucumber::Filters::Retry do
 
   context 'with too many failing tests' do
     let(:retry_total) { 1 }
-    let(:always_failing_test_case1) do
-      Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:1', parent_locations: nil, tags: [], language: double)
-    end
-    let(:always_failing_test_case2) do
-      Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: 'test.rb:9', parent_locations: nil, tags: [], language: double)
+
+    def failing_test_case(line)
+      Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [double('test steps')], location: "test.rb:#{line}", parent_locations: nil, tags: [], language: double)
     end
 
     it 'stops retrying tests' do
-      expect(receiver).to receive(:test_case).with(always_failing_test_case1) { |test_case|
+      first_failing_test_case = failing_test_case(1)
+      second_failing_test_case = failing_test_case(9)
+
+      expect(receiver).to receive(:test_case).with(first_failing_test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, fail_result)
       }.ordered.exactly(3).times
 
-      expect(receiver).to receive(:test_case).with(always_failing_test_case2) { |test_case|
+      expect(receiver).to receive(:test_case).with(second_failing_test_case) { |test_case|
         configuration.notify(:test_case_finished, test_case, fail_result)
       }.ordered.once
 
-      filter.test_case(always_failing_test_case1)
-      filter.test_case(always_failing_test_case2)
+      filter.test_case(first_failing_test_case)
+      filter.test_case(second_failing_test_case)
     end
   end
 end

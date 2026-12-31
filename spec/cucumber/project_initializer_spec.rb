@@ -6,7 +6,7 @@ RSpec.describe Cucumber::ProjectInitializer do
   before { allow(command_line_config).to receive(:puts) }
 
   context 'when there are no existing files' do
-    around(:example) do |example|
+    around do |example|
       dir = Dir.mktmpdir
       original_dir = Dir.pwd
       begin
@@ -44,7 +44,7 @@ RSpec.describe Cucumber::ProjectInitializer do
   end
 
   context 'when there are existing files' do
-    around(:example) do |example|
+    around do |example|
       dir = Dir.mktmpdir
       FileUtils.mkdir_p("#{dir}/features")
       FileUtils.mkdir_p("#{dir}/features/step_definitions")

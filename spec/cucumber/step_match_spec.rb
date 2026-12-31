@@ -3,12 +3,10 @@
 RSpec.describe Cucumber::StepMatch do
   subject(:word) { '[[:word:]]' }
 
-  before do
-    @registry = Cucumber::Glue::RegistryAndMore.new(nil, Cucumber::Configuration.new)
-  end
+  let(:registry) { Cucumber::Glue::RegistryAndMore.new(nil, Cucumber::Configuration.new) }
 
   def stepdef(string_or_regexp)
-    Cucumber::Glue::StepDefinition.new('some-id', @registry, string_or_regexp, -> {}, {})
+    Cucumber::Glue::StepDefinition.new('some-id', registry, string_or_regexp, -> {}, {})
   end
 
   def step_match(regexp, name)
@@ -35,9 +33,10 @@ RSpec.describe Cucumber::StepMatch do
   end
 
   it 'deals with Unicode both inside and outside arguments' do
-    expect('Jæ vø ålsker døtte løndet').to match(/Jæ (.+) ålsker (.+) løndet/)
+    sentence = 'Jæ vø ålsker døtte løndet'
+    expect(sentence).to match(/Jæ (.+) ålsker (.+) løndet/)
 
-    m = step_match(/Jæ (#{word}+) ålsker (#{word}+) løndet/, 'Jæ vø ålsker døtte løndet')
+    m = step_match(/Jæ (#{word}+) ålsker (#{word}+) løndet/, sentence)
 
     expect(m.format_args('<span>%s</span>')).to eq 'Jæ <span>vø</span> ålsker <span>døtte</span> løndet'
   end

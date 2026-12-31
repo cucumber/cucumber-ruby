@@ -16,7 +16,7 @@ module Cucumber
       end
 
       describe '#load_code_file' do
-        after(:each) do
+        after do
           FileUtils.rm_rf('tmp1.rb')
           FileUtils.rm_rf('tmp2.rb')
           FileUtils.rm_rf('tmp3.rb')
@@ -25,21 +25,21 @@ module Cucumber
           FileUtils.rm_rf('docs3.md')
         end
 
-        let(:value1) do
+        let(:foo_with_value_one) do
           <<~STRING
             class Foo
               def self.value; 1; end
             end
           STRING
         end
-        let(:value2) do
+        let(:foo_with_value_two) do
           <<~STRING
             class Foo
               def self.value; 2; end
             end
           STRING
         end
-        let(:value3) do
+        let(:foo_with_value_three) do
           <<~STRING
             class Foo
               def self.value; 3; end
@@ -55,17 +55,17 @@ module Cucumber
 
         context 'when not specifying the loading strategy' do
           it 'does not re-load the file when called multiple times' do
-            a_file_called('tmp1.rb') { value1 }
+            a_file_called('tmp1.rb') { foo_with_value_one }
             registry.load_code_file('tmp1.rb')
-            a_file_called('tmp1.rb') { value2 }
+            a_file_called('tmp1.rb') { foo_with_value_two }
             registry.load_code_file('tmp1.rb')
 
             expect(Foo.value).to eq(1)
           end
 
           it 'only loads ruby files' do
-            a_file_called('tmp1.rb') { value1 }
-            a_file_called('docs1.md') { value3 }
+            a_file_called('tmp1.rb') { foo_with_value_one }
+            a_file_called('docs1.md') { foo_with_value_three }
             registry.load_code_file('tmp1.rb')
             registry.load_code_file('docs1.md')
 
@@ -183,14 +183,9 @@ module Cucumber
       describe '#parameter_type_envelope' do
         subject(:envelope) { registry.send(:parameter_type_envelope, parameter_type) }
 
-        let(:parameter_type) { CucumberExpressions::ParameterType.new(name, regexp, type, transformer, use_for_snippets, prefer_for_regexp_match) }
+        let(:parameter_type) { CucumberExpressions::ParameterType.new('person', /"[^"]+"/, String, transformer, false, true) }
         let(:id) { '279e0f28-c91b-4de2-89c0-e7fbc2a15406' }
-        let(:name) { 'person' }
-        let(:regexp) { /"[^"]+"/ }
-        let(:type) { String }
         let(:transformer) { ->(s) { s } }
-        let(:use_for_snippets) { false }
-        let(:prefer_for_regexp_match) { true }
 
         before do
           allow(configuration.id_generator).to receive(:new_id).and_return(id)
@@ -198,8 +193,7 @@ module Cucumber
 
         it 'produces an envelope with the expected contents' do
           expect(envelope).to be_a Cucumber::Messages::Envelope
-          expect(envelope.parameter_type).to be_a Cucumber::Messages::ParameterType
-          expect(envelope.parameter_type).to have_attributes(
+          expect(envelope.parameter_type).to be_a(Cucumber::Messages::ParameterType).and have_attributes(
             id: '279e0f28-c91b-4de2-89c0-e7fbc2a15406',
             name: 'person',
             regular_expressions: [%("[^"]+")],

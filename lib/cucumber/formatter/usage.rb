@@ -116,8 +116,7 @@ module Cucumber
           @io.print format_step(step[:keyword], step[:step_match], step[:status], nil)
           if config.source?
             indent_amount = max_length - (step[:keyword].unpack('U*').length + step[:step_match].format_args.unpack('U*').length)
-            line_comment = indent(" # #{step[:location]}", indent_amount)
-            @io.print(format_string(line_comment, :comment))
+            @io.print(format_string(indent(" # #{step[:location]}", indent_amount), :comment))
           end
           @io.puts
         end

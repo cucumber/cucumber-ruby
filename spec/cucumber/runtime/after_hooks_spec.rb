@@ -8,7 +8,7 @@ require 'cucumber/runtime/after_hooks'
 module Cucumber
   class Runtime
     RSpec.describe AfterHooks do
-      let(:subject) { described_class.new(id_generator, hooks, scenario, event_bus) }
+      subject { described_class.new(id_generator, hooks, scenario, event_bus) }
 
       describe '#apply_to' do
         include_examples 'events are fired when applying hooks'

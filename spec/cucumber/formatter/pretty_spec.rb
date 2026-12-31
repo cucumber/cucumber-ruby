@@ -12,14 +12,14 @@ module Cucumber
       include SpecHelper
 
       context 'with no options' do
-        before(:each) do
+        before do
           Cucumber::Term::ANSIColor.coloring = false
           @out = StringIO.new
           @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out, source: false))
         end
 
         describe 'given a single feature' do
-          before(:each) do
+          before do
             run_defined_feature
           end
 
@@ -310,7 +310,7 @@ OUTPUT
               Given('this step passes') {}
             end
 
-            it 'displays hook output appropriately ' do
+            it 'displays hook output appropriately' do
               expect(@out.string).to include <<~OUTPUT
                 Feature: 
                 
@@ -395,7 +395,7 @@ OUTPUT
               Given('this step passes') {}
             end
 
-            it 'includes the tags in the output ' do
+            it 'includes the tags in the output' do
               expect(@out.string).to include <<~OUTPUT
                 @tag1
                 Feature: 
@@ -529,14 +529,14 @@ OUTPUT
       end
 
       context 'with --no-multiline passed as an option' do
-        before(:each) do
+        before do
           Cucumber::Term::ANSIColor.coloring = false
           @out = StringIO.new
           @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out, source: false, no_multiline: true))
         end
 
         describe 'given a single feature' do
-          before(:each) do
+          before do
             run_defined_feature
           end
 
@@ -707,14 +707,14 @@ OUTPUT
       context 'when using --expand mode' do
         let(:options) { { expand: true } }
 
-        before(:each) do
+        before do
           Cucumber::Term::ANSIColor.coloring = false
           @out = StringIO.new
           @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out))
         end
 
         describe 'given a single feature' do
-          before(:each) do
+          before do
             run_defined_feature
           end
 
@@ -799,14 +799,14 @@ OUTPUT
       context 'when using --expand mode with --source as an option' do
         let(:options) { { expand: true } }
 
-        before(:each) do
+        before do
           Cucumber::Term::ANSIColor.coloring = false
           @out = StringIO.new
           @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out, source: true))
         end
 
         describe 'given a single feature' do
-          before(:each) do
+          before do
             run_defined_feature
           end
 
@@ -878,7 +878,7 @@ OUTPUT
       end
 
       context 'with snippets that contain relevant keyword replacements' do
-        before(:each) do
+        before do
           Cucumber::Term::ANSIColor.coloring = false
           @out = StringIO.new
           @formatter = described_class.new(actual_runtime.configuration.with_options(out_stream: @out, snippets: true))
@@ -938,7 +938,7 @@ OUTPUT
           end
         end
 
-        describe "With a scenario that uses *" do
+        describe 'With a scenario that uses *' do
           define_feature <<-FEATURE
           Feature: Banana party
 

@@ -18,7 +18,7 @@ module Cucumber
         | account | description | amount |
         | INT-100 | Taxi        | 114    |
         | CUC-101 | Peeler      | 22     |
-          ))).to be_kind_of(MultilineArgument::DataTable)
+          ))).to be_a(MultilineArgument::DataTable)
         end
       end
 
@@ -26,7 +26,7 @@ module Cucumber
         extend Cucumber::Formatter::SpecHelperDsl
         include Cucumber::Formatter::SpecHelper
 
-        before(:each) do
+        before do
           Cucumber::Term::ANSIColor.coloring = false
           @out = StringIO.new
           @formatter = Cucumber::Formatter::Pretty.new(actual_runtime.configuration.with_options(out_stream: @out, source: false))

@@ -6,44 +6,51 @@ module Cucumber
   module Formatter
     class CurlOptionParser
       def self.parse(options)
-        args = Shellwords.split(options)
+        new(options).parse
+      end
 
-        url = nil
-        http_method = 'PUT'
-        headers = {}
+      def initialize(options)
+        @options = options
+        @headers = {}
+        @http_method = 'PUT'
+      end
 
-        until args.empty?
-          arg = args.shift
+      # NB: Calling parse twice on one instance will cause unexpected failures. This entire class should have a single instance
+      # that is used and then fresh items passed in additionally
+      def parse
+        args = Shellwords.split(@options)
+
+        while (arg = args.shift)
           case arg
-          when '-X', '--request'
-            http_method = remove_arg_for(args, arg)
-          when '-H'
-            header_arg = remove_arg_for(args, arg)
-            headers = headers.merge(parse_header(header_arg))
-          else
-            raise StandardError, "#{options} was not a valid curl command. Can't set url to #{arg} it is already set to #{url}" if url
-
-            url = arg
+          when '-X', '--request' then @http_method = remove_arg_for(args, arg)
+          when '-H' then @headers.merge!(parse_header(remove_arg_for(args, arg)))
+          else assign_url(arg)
           end
         end
-        raise StandardError, "#{options} was not a valid curl command" unless url
+        raise StandardError, "#{@options} was not a valid curl command" unless @url
 
-        [url, http_method, headers]
+        [@url, @http_method, @headers]
       end
 
       private
 
-      def self.remove_arg_for(args, arg)
-        return args.shift unless args.empty?
+      def assign_url(arg)
+        raise StandardError, "#{@options} was not a valid curl command. Can't set url to #{arg} it is already set to #{@url}" if @url
 
-        raise StandardError, "Missing argument for #{arg}"
+        @url = arg
       end
 
-      def self.parse_header(header_arg)
+      def parse_header(header_arg)
         parts = header_arg.split(':', 2)
         raise StandardError, "#{header_arg} was not a valid header" unless parts.length == 2
 
         { parts[0].strip => parts[1].strip }
+      end
+
+      def remove_arg_for(args, arg)
+        return args.shift unless args.empty?
+
+        raise StandardError, "Missing argument for #{arg}"
       end
     end
   end

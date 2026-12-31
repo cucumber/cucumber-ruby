@@ -20,22 +20,20 @@ module Cucumber
     end
 
     RSpec.describe HTTPIO do
-      include_context 'an HTTP server accepting file requests'
+      include_context 'with an HTTP server accepting file requests'
 
       # Close during the test so the request is done while server still runs
       after { io.close }
 
       let(:io) { DummyFormatter.new.io("#{server_url}/s3 -X GET -H 'Content-Type: text/json'", nil) }
 
-      context 'created by Io#ensure_io' do
+      context 'when created by Io#ensure_io' do
         it 'returns a IOHTTPBuffer' do
           expect(io).to be_a(Cucumber::Formatter::IOHTTPBuffer)
         end
 
         it 'uses CurlOptionParser to pass correct options to IOHTTPBuffer' do
-          expect(io.uri).to eq(URI("#{server_url}/s3"))
-          expect(io.method).to eq('GET')
-          expect(io.headers).to eq('Content-Type' => 'text/json')
+          expect(io).to have_attributes(uri: URI("#{server_url}/s3"), method: 'GET', headers: { 'Content-Type' => 'text/json' })
         end
       end
     end

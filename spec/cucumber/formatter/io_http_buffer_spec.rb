@@ -13,7 +13,7 @@ module Cucumber
     end
 
     RSpec.describe IOHTTPBuffer do
-      include_context 'an HTTP server accepting file requests'
+      include_context 'with an HTTP server accepting file requests'
 
       let(:report_size) { 10_000_000 }
       let(:sent_body) { 'X' * report_size }
@@ -92,18 +92,17 @@ module Cucumber
 
       it 'reports the body of the response to the reporter' do
         reporter = DummyReporter.new
-        allow(reporter).to receive(:report)
+        expect(reporter).to receive(:report).with(success_banner)
+
         io = described_class.new("#{server_url}/putreport", 'GET', {}, nil, reporter)
         io.write(sent_body)
         io.flush
         io.close
-
-        expect(reporter).to have_received(:report).with(success_banner)
       end
 
       it 'reports the body of the response to the reporter when request failed' do
         reporter = DummyReporter.new
-        allow(reporter).to receive(:report)
+        expect(reporter).to receive(:report).with(failure_banner)
 
         begin
           io = described_class.new("#{server_url}/401", 'GET', {}, nil, reporter)
@@ -113,8 +112,6 @@ module Cucumber
         rescue StandardError
           # no-op
         end
-
-        expect(reporter).to have_received(:report).with(failure_banner)
       end
 
       context 'when the location http header is not set on 202 response' do

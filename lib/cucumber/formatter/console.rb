@@ -81,9 +81,8 @@ module Cucumber
           @io.puts
         end
 
-        @io.puts counts.to_s
-        @io.puts(format_duration(duration)) if duration && config.duration?
-
+        @io.puts(counts.to_s)
+        @io.puts(format_duration(duration).to_s) if duration && config.duration?
         if config.randomize?
           @io.puts
           @io.puts "Randomized with seed #{config.seed}"
@@ -144,7 +143,6 @@ module Cucumber
         text = "\nYou can implement step definitions for undefined steps with these snippets:\n\n"
         text += snippets.join("\n\n")
         @io.puts format_string(text, :undefined)
-
         @io.puts
         @io.flush
       end
@@ -162,10 +160,10 @@ module Cucumber
 
       def do_print_passing_wip(passed_messages)
         if passed_messages.any?
-          @io.puts format_string("\nThe --wip switch was used, so I didn't expect anything to pass. These scenarios passed:", :failed)
+          @io.puts(format_string("\nThe --wip switch was used, so I didn't expect anything to pass. These scenarios passed:", :failed))
           print_element_messages(passed_messages, :passed, 'scenarios')
         else
-          @io.puts format_string("\nThe --wip switch was used, so the failures were expected. All is good.\n", :passed)
+          @io.puts(format_string("\nThe --wip switch was used, so the failures were expected. All is good.\n", :passed))
         end
       end
 
@@ -190,11 +188,12 @@ module Cucumber
       end
 
       def do_print_profile_information(profiles)
-        profiles_sentence = if profiles.size == 1
-                              profiles.first
-                            else
-                              "#{profiles[0...-1].join(', ')} and #{profiles.last}"
-                            end
+        profiles_sentence =
+          if profiles.size == 1
+            profiles.first
+          else
+            "#{profiles[0...-1].join(', ')} and #{profiles.last}"
+          end
 
         @io.puts "Using the #{profiles_sentence} profile#{'s' if profiles.size > 1}..."
       end
@@ -202,19 +201,19 @@ module Cucumber
       def do_print_undefined_parameter_type_snippet(type_name)
         camelized = type_name.split(/_|-/).collect(&:capitalize).join
 
-        @io.puts [
-          "The parameter #{type_name} is not defined. You can define a new one with:",
-          '',
-          'ParameterType(',
-          "  name:        '#{type_name}',",
-          '  regexp:      /some regexp here/,',
-          "  type:        #{camelized},",
-          '  # The transformer takes as many arguments as there are capture groups in the regexp,',
-          '  # or just one if there are none.',
-          "  transformer: ->(s) { #{camelized}.new(s) }",
-          ')',
-          ''
-        ].join("\n")
+        message = <<~MESSAGE
+          The parameter #{type_name} is not defined. You can define a new one with:
+
+          ParameterType(
+            name:        '#{type_name}',
+            regexp:      /some regexp here/,
+            type:        #{camelized},
+            # The transformer takes as many arguments as there are capture groups in the regexp,
+            # or just one if there are none.
+            transformer: ->(s) { #{camelized}.new(s) }
+          )
+        MESSAGE
+        @io.puts(message)
       end
 
       def indent(string, padding)

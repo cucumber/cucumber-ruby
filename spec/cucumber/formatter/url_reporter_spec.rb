@@ -9,7 +9,7 @@ module Cucumber
     RSpec.describe URLReporter do
       let(:io) { StringIO.new }
 
-      subject { described_class.new(io) }
+      subject(:reporter) { described_class.new(io) }
 
       describe '#report' do
         it 'displays the provided string' do
@@ -21,7 +21,7 @@ module Cucumber
             '│ This report will self-destruct in 24h unless it is claimed or deleted.   │',
             '└──────────────────────────────────────────────────────────────────────────┘'
           ].join("\n")
-          subject.report(banner)
+          reporter.report(banner)
 
           io.rewind
           expect(io.read).to eq("#{banner}\n")

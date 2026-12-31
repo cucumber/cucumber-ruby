@@ -138,26 +138,34 @@ module Cucumber
         testcase_attributes = get_testcase_attributes(classname, name, duration, filename)
 
         @current_feature_data[:builder].testcase(testcase_attributes) do
-          if !result.passed? && result.ok?
-            @current_feature_data[:builder].skipped
-            @current_feature_data[:skipped] += 1
-          elsif !result.passed?
-            status = result.to_sym
-            exception = get_backtrace_object(result)
-            @current_feature_data[:builder].failure(message: "#{status} #{name}", type: status) do
-              @current_feature_data[:builder].cdata! output
-              @current_feature_data[:builder].cdata!(format_exception(exception)) if exception
-            end
-            @current_feature_data[:failures] += 1
-          end
-          @current_feature_data[:builder].tag!('system-out') do
-            @current_feature_data[:builder].cdata! strip_control_chars(@interceptedout.buffer_string)
-          end
-          @current_feature_data[:builder].tag!('system-err') do
-            @current_feature_data[:builder].cdata! strip_control_chars(@interceptederr.buffer_string)
-          end
+          add_result_details(result, name, output)
+          add_system_output
         end
         @current_feature_data[:tests] += 1
+      end
+
+      def add_result_details(result, name, output)
+        if !result.passed? && result.ok?
+          @current_feature_data[:builder].skipped
+          @current_feature_data[:skipped] += 1
+        elsif !result.passed?
+          status = result.to_sym
+          exception = get_backtrace_object(result)
+          @current_feature_data[:builder].failure(message: "#{status} #{name}", type: status) do
+            @current_feature_data[:builder].cdata! output
+            @current_feature_data[:builder].cdata!(format_exception(exception)) if exception
+          end
+          @current_feature_data[:failures] += 1
+        end
+      end
+
+      def add_system_output
+        @current_feature_data[:builder].tag!('system-out') do
+          @current_feature_data[:builder].cdata! strip_control_chars(@interceptedout.buffer_string)
+        end
+        @current_feature_data[:builder].tag!('system-err') do
+          @current_feature_data[:builder].cdata! strip_control_chars(@interceptederr.buffer_string)
+        end
       end
 
       def get_testcase_attributes(classname, name, duration, filename)

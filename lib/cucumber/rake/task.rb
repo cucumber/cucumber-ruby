@@ -78,7 +78,7 @@ module Cucumber
         @cucumber_opts = opts.split(' ')
         return if @cucumber_opts.length <= 1
 
-        $stderr.puts 'WARNING: consider using an array rather than a space-delimited string with cucumber_opts to avoid undesired behavior.'
+        warn 'WARNING: consider using an array rather than a space-delimited string with cucumber_opts to avoid undesired behavior.'
       end
 
       def cucumber_opts_with_profile # :nodoc:

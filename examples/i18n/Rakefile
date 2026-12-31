@@ -9,7 +9,7 @@ task :cucumber do
     lang = f[dir.length + 1..]
     message = examples_disabled?(lang)
     unless message.nil?
-      $stderr.puts(message)
+      warn(message)
       next
     end
 
