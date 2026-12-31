@@ -450,8 +450,13 @@ module Cucumber
               ))
             end
 
-            it('raises by default') { expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different) }
-            it('does not raise when missing_row is false') { expect { initial_table.dup.diff!(t, missing_row: false) }.not_to raise_error }
+            it 'raises by default' do
+              expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
+            end
+
+            it 'does not raise when missing_row is false' do
+              expect { initial_table.dup.diff!(t, missing_row: false) }.not_to raise_error
+            end
           end
 
           context 'with surplus rows at the end' do
@@ -463,8 +468,13 @@ module Cucumber
               ))
             end
 
-            it('raises by default') { expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different) }
-            it('does not raise when surplus_row is false') { expect { initial_table.dup.diff!(t, surplus_row: false) }.not_to raise_error }
+            it 'raises by default' do
+              expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
+            end
+
+            it 'does not raise when surplus_row is false' do
+              expect { initial_table.dup.diff!(t, surplus_row: false) }.not_to raise_error
+            end
           end
 
           context 'with surplus rows interleaved' do
@@ -485,8 +495,13 @@ module Cucumber
               ))
             end
 
-            it('raises by default') { expect { short_table.dup.diff!(surplus_table) }.to raise_error(DataTable::Different) }
-            it('does not raise when surplus_row is false') { expect { short_table.dup.diff!(surplus_table, surplus_row: false) }.not_to raise_error }
+            it 'raises by default' do
+              expect { short_table.dup.diff!(surplus_table) }.to raise_error(DataTable::Different)
+            end
+
+            it 'does not raise when surplus_row is false' do
+              expect { short_table.dup.diff!(surplus_table, surplus_row: false) }.not_to raise_error
+            end
           end
 
           context 'with missing columns' do
@@ -497,8 +512,13 @@ module Cucumber
               ))
             end
 
-            it('raises by default') { expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different) }
-            it('does not raise when missing_col is false') { expect { initial_table.dup.diff!(t, missing_col: false) }.not_to raise_error }
+            it 'raises by default' do
+              expect { initial_table.dup.diff!(t) }.to raise_error(DataTable::Different)
+            end
+
+            it 'does not raise when missing_col is false' do
+              expect { initial_table.dup.diff!(t, missing_col: false) }.not_to raise_error
+            end
           end
 
           context 'with surplus columns' do
@@ -509,8 +529,13 @@ module Cucumber
               ))
             end
 
-            it('does not raise by default') { expect { initial_table.dup.diff!(t) }.not_to raise_error }
-            it('raises when surplus_col is true') { expect { initial_table.dup.diff!(t, surplus_col: true) }.to raise_error(DataTable::Different) }
+            it 'does not raise by default' do
+              expect { initial_table.dup.diff!(t) }.not_to raise_error
+            end
+
+            it 'raises when surplus_col is true' do
+              expect { initial_table.dup.diff!(t, surplus_col: true) }.to raise_error(DataTable::Different)
+            end
           end
 
           context 'with misplaced columns' do
@@ -521,8 +546,13 @@ module Cucumber
               ))
             end
 
-            it('does not raise by default') { expect { initial_table.dup.diff!(t) }.not_to raise_error }
-            it('raises when misplaced_col is true') { expect { initial_table.dup.diff!(t, misplaced_col: true) }.to raise_error(DataTable::Different) }
+            it 'does not raise by default' do
+              expect { initial_table.dup.diff!(t) }.not_to raise_error
+            end
+
+            it 'raises when misplaced_col is true' do
+              expect { initial_table.dup.diff!(t, misplaced_col: true) }.to raise_error(DataTable::Different)
+            end
           end
         end
 
